@@ -5,20 +5,29 @@
 
 Every figure of this folder is computed from the traces of the repository and the prices of the day. No network call, no key, Python standard library only.
 
-## Rebuild the table
+## Rebuild the tables
 
 From the root of the repository, on a fresh clone:
 
 ```
 python td3/build_table.py
+python td3/build_table.py --withdrawn openai/gpt-oss-120b
+python td3/analysis.py
 ```
 
-The command rewrites the three CSV files below and prints the table. `python td3/build_table.py --check` writes nothing and fails if a committed file differs from the computation.
+The first command writes the baseline CSVs. The second writes the three
+scenario CSVs with the `modified-case-` prefix. Add `--check` to either
+build command to compare the outputs in memory with the files in the
+repository. The analysis command reads the baseline tables.
+
+Pre-review snapshot `2e9661f`. Reviewed baseline
+`4dc67527a11b8f96b89f8e12974a011093b1366d`.
 
 ## Where each file is
 
 | File | Content | Step |
 |---|---|---|
+| `td3/PLAN.md` | team allocation, milestones and review assignments | session plan |
 | `td3/day-prices.csv` | data of the day, as received at 13:30: dated prices of the paid routes, two updated on 2026-12-02 | material |
 | `td3/traces-day-model.csv`, `td3/traces-day-model.jsonl` | data of the day, as received: 20 replayed trace lines of `inclusionai/ling-3.0-flash-sante:free` | material |
 | `td3/modified-case-en.md` | the modified case of the day, as received | material |
@@ -30,6 +39,10 @@ The command rewrites the three CSV files below and prints the table. `python td3
 | `td3/decision.md` | outcomes, use case, total cost per question, recommendation and its check | 2 |
 | `td3/slides/slides.md` | the three slides | 2 |
 | `td3/analysis.md`, `td3/analysis.py` | tipping point, 95 % interval, limits; `python td3/analysis.py` prints every figure | 3 |
+| `td3/review-A.md`, `td3/review-B.md`, `td3/review-C.md` | reproduced checks, findings and review status | 4 |
+| `td3/modified-case.md`, `td3/modified-case-*.csv` | withdrawal scenario, revised decision and regenerated evidence | 5 |
+| `td3/slide3-sources.md` | trace and calculation links for the third slide | 6 |
+| `reports/td3.md` | session report and recorded contributions | hand-in |
 
 Inputs read outside `td3/`: `td1/traces-td1.csv` (104 real calls of 2026-10-21), `td1/reference-td1.csv`, the vote `vote_k_sur_n` of `td2/skeleton-multi-llm-en.py` and the routing rule `choose` of `td2/atelier-routage.py`. The vote and the rule are imported, not copied: line 6 is the rule of the repository.
 

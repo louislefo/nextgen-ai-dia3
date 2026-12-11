@@ -1,12 +1,23 @@
 # TD 3: three slides
 
-DIA 3 - Group 2 · 2026-12-11 · every figure is rebuilt by `python td3/build_table.py`; all counts are observations of one batch of 20 questions.
+DIA 3 - Group 2 · 2026-12-11 · all counts come from one batch of 20 questions. [Reproduction commands](../README.md#rebuild-the-tables)
 
 ---
 
 ## Slide 1: the models compared
 
 Six models on the same 20 questions: five real runs of TD 1 (2026-10-21) and the day model, replayed (run of 2026-09-25).
+
+R = right, W = wrong, – = no answer. The columns are question IDs C01 to C20.
+
+| Model | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 120b | R | R | R | R | R | R | R | R | R | R | R | R | R | R | R | R | R | R | R | R |
+| 20b | R | W | R | R | R | R | R | R | R | R | W | R | R | R | R | R | R | R | R | R |
+| North | R | W | R | R | R | R | R | W | W | W | W | R | R | R | R | R | W | R | W | R |
+| Qwen | R | R | R | R | R | R | R | R | W | W | R | R | R | R | W | – | W | R | W | – |
+| Dots | R | R | R | R | R | R | R | R | – | W | R | R | R | R | W | W | – | R | R | R |
+| Day model | R | R | R | R | R | R | R | R | R | R | R | R | R | R | R | R | R | W | W | R |
 
 | Model | Right | Wrong | No answer | Questions that are not right | Dated price, USD per million tokens (input / output) |
 |---|---:|---:|---:|---|---|
@@ -69,8 +80,8 @@ Prices of 2026-12-02 (Groq Developer): `gpt-oss-120b` 0.33 / 0.71, `gpt-oss-20b`
 
 **Tipping point.** `gpt-oss-20b` alone and `gpt-oss-120b` alone have the same total cost when an error costs **0.001829555 USD** (2/20 x E = 0.0001829555). Under it, `gpt-oss-20b`; above it, `gpt-oss-120b`. Our use case, at 200 USD per error, is far above. Against the routing rule the wrong answers are equal (0 of 20), so the number that moves is the output price of qwen: the rule becomes cheaper under **1.2215 USD** per million output tokens; the price of the day is 4.00.
 
-**Uncertainty.** 0 wrong answers of 20: the 95 % interval goes from **0 % to 16.1 %**. At 16.1 %, `gpt-oss-120b` with no check costs **32.23 USD** per question; with the check, a stopped error becomes an abstention: **0.32 USD** per question. The recommendation holds with its check, and only with it.
+**Uncertainty.** For 0 wrong answers out of 20, the 95 % Wilson interval is **0 % to 16.1 %**. At the upper bound, the estimated total is **32.23 USD** per question with unchecked answers, or **0.32 USD** if the check catches every error and sends those questions to a person.
 
 **What this work does not cover.** The 20 questions are not independent and not drawn from real traffic. The reference values exist only on this test bench. The lines of the day model are replayed. Twenty questions give no general error rate, no permanent ranking of the models and no error bound guaranteed by a quorum.
 
-Sources: `td3/decision.md`, `td3/analysis.md` (`python td3/analysis.py`), `td3/configuration-comparison-en.csv`.
+[Sources for each figure](../slide3-sources.md) · [Decision](../decision.md) · [Analysis](../analysis.md)

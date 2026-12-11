@@ -1,31 +1,68 @@
-# TD 3 Report: Costing, System Selection and Industrial Decision
+# TD3 report
 
-**Sub-group**: DIA 3  
-**Course**: Next-Generation AI - Trustworthy Generative AI (ESILV S7)  
-**Session Date**: 2026-12-11  
-**Pack Version**: `2026-10-14-students-1`  
+**DIA 3 · Group 2 · 11 December 2026 · Pack `2026-12-10-students-6`**
 
----
+## What we measured
 
-## 1. Objectives & Scope
+We combined 104 recorded call attempts from TD1 with 20 replayed results
+for the model of the day. We priced seven configurations on the same
+20 questions using the dated input and output prices, with API equivalent
+and actual spend in separate columns. The
+[configuration table](../td3/configuration-comparison-en.csv),
+[call ledger](../td3/cost-calculation-en.csv) and
+[outcomes by question](../td3/outcomes-by-question.csv) can be rebuilt
+offline. The original [prompts](../td1/prompts-en.md) remain with the
+recorded experiments.
 
-TD 3 finalizes the comparative analysis by:
-- Quantifying token consumption and operational costs across single-model, quorum, and routed architectures.
-- Justifying an architectural selection for a designated production use case based on cost-of-error impact.
-- Presenting empirical findings, limitations, and reproducible evidence.
+The day quorum returned 20 correct answers. Its API total remains N/A
+because the replayed model has no dated price. The TD2 quorum returned
+16 correct answers, one wrong answer and three abstentions. In C09,
+North and Qwen both vote for 0 because their age filters return an empty
+set. The [reference](../td1/reference-td1.csv) is 487980. The
+[three slides](../td3/slides/slides.md) show the model matrix, quorum
+outcomes and the decision.
 
----
+## Recommendation and withdrawal
 
-## 2. Configuration Analysis & Financial Modeling
+For a customer-facing revenue figure, we used lecture example costs of
+200 USD per error and 2 USD per abstention. The lowest complete baseline
+estimate is 0.0003876885 USD per question with 120b, with an independent
+query check before display. The [analysis](../td3/analysis.md) puts the
+break-even error cost against 20b at 0.001829555 USD and the 95 % Wilson
+upper bound for zero observed errors at about 16.1 %.
 
-- Comparative evaluation of single-model baseline, multi-model quorum ($k$-of-$n$), and dynamic routing.
-- Token accounting based on empirical trace measurements and public API price indexes.
-- Error mitigation rate versus inference expenditure.
+We then [recomputed the configurations](../td3/modified-case.md) with
+120b withdrawn. The original routing rule returns 12 correct answers
+and abstains eight times, for 0.80024492 USD per question with the same
+check before display and a human response on abstention. The estimated
+increase against the original recommendation is 0.7998572315 USD per
+question. The [slide sources](../td3/slide3-sources.md) tie each headline
+number to its evidence.
 
----
+## Contributions and verification
 
-## 3. Selected Use Case & Architecture Recommendation
+| Contributor | Recorded contribution |
+|---|---|
+| Baptiste Noailhac | Drafted the cost table, decision and three slides, threshold and uncertainty analysis, and session plan. [PRs 30](https://github.com/louislefo/nextgen-ai-dia3/pull/30), [31](https://github.com/louislefo/nextgen-ai-dia3/pull/31), [32](https://github.com/louislefo/nextgen-ai-dia3/pull/32) and [33](https://github.com/louislefo/nextgen-ai-dia3/pull/33). |
+| Romain Thepaut | Integrated the drafts, reproduced the baseline checks, documented the withdrawal decision and linked the slide figures to their source rows and calculations. |
 
-- Use case description, operational constraints, and acceptable failure probability.
-- Selected configuration architecture, justified by risk mitigation metrics.
-- Projected operational expenses and fallback procedures.
+The [cost review](../td3/review-A.md), [decision review](../td3/review-B.md)
+and [threshold review](../td3/review-C.md) record the recomputations and corrections.
+The pre-review snapshot is `2e9661f` and the reviewed baseline is `4dc6752`.
+The [session plan](../td3/PLAN.md#1-team-allocation) names the members
+assigned to each pair. The review files distinguish those assignments
+from recorded contributions. Named sign-off by the pairs is pending.
+
+## Limits and production checks
+
+The questions share one laboratory database and related query families.
+Reference answers come from this benchmark. The model of the day is a
+replay and the 404 responses are simulated. The bill for the measured
+Groq calls remains unknown because the traces carry no native spend and
+dated account evidence is unavailable.
+
+Before deploying, validate the exact queries for each supported family and
+measure their operating costs. Track mismatches, abstentions, provider
+failures and the time to resolve questions sent to a person. Manually verify
+a sample from real customer traffic to measure whether the check catches
+incorrect results.

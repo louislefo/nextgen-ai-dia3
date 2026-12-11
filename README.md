@@ -29,7 +29,7 @@ The module is structured around three sequential laboratory sessions combining e
 |---|---|---|---|---|
 | **TD 1** | **2026-10-21** | **Compare**: Multi-model evaluation across 5 free heterogeneous LLMs against a deterministic relational SQL benchmark. | [td1/README.md](td1/README.md)<br>[reports/td1.md](reports/td1.md) | **Completed** |
 | **TD 2** | **2026-11-18** | **Vote & Route**: $k$-of-$n$ majority voting quorum, false consensus SQL diagnostics, dynamic model routing rules. | [td2/README.md](td2/README.md)<br>[td2/PLAN.md](td2/PLAN.md)<br>[reports/td2.md](reports/td2.md) | **Active** |
-| **TD 3** | **2026-12-11** | **Quantify & Decide**: Configuration costing (token pricing vs real spend), named business use case decision, 3-slide pitch. | [td3/README.md](td3/README.md)<br>[reports/td3.md](reports/td3.md) | **Upcoming** |
+| **TD 3** | **2026-12-11** | **Quantify & Decide**: Configuration costing, customer use case, three-slide pitch and withdrawal scenario. | [td3/README.md](td3/README.md)<br>[reports/td3.md](reports/td3.md) | **Pack `2026-12-10-students-6`** |
 
 ---
 
