@@ -3,7 +3,7 @@
 **Sub-group**: DIA 3 - Group 2  
 **Session**: TD 2 - False Consensus SQL Diagnostics & Routing Policy  
 **Target Repository**: `nextgen-ai-dia3`  
-**Target Files**: `td2/pair-b/`, `td2/pair-c/`, `td2/atelier-routage.py`, `td2/data/boutique.sqlite`, `reports/td2.md`  
+**Target Files**: `td2/B-consensus/`, `td2/C-routing/`, `td2/atelier-routage.py`, `td2/data/boutique.sqlite`, `reports/td2.md`
 
 > **Corrected on 2026-11-18 by Romain Thepaut (QA)** after the automated pass recorded in
 > [crosscheck-07.md](crosscheck-07.md). Review 1 previously audited a false consensus on
@@ -36,7 +36,7 @@ architectures, and verify the differential SQL on `td2/data/boutique.sqlite`:
 
 ### Audit Procedure & Execution
 ```bash
-sqlite3 "file:td2/data/boutique.sqlite?mode=ro" < td2/pair-b/step2-wrong-consensus.sql
+sqlite3 "file:td2/data/boutique.sqlite?mode=ro" < td2/B-consensus/step2-wrong-consensus.sql
 python3 td2/qa/verify-td2.py        # checks shared_wrong_values, sql_evidence, sql_verbatim
 ```
 
@@ -98,7 +98,7 @@ check before publication.
 ### Metadata
 - **Authors / Reviewees**: Pair C (Alexandre Jullien Gaildraud, Valentin Gourmelon)
 - **Auditors / Reviewers**: Group B (Romain Thepaut, Jean Jaunet, Baptiste Noailhac)
-- **Target Files**: `td2/atelier-routage.py` (`RESOURCES` & `choose`), `td2/pair-c/`
+- **Target Files**: `td2/atelier-routage.py` (`RESOURCES` & `choose`), `td2/C-routing/`
 - **Review Date**: 2026-11-18, on the delivered step 3 (commit `ce2b612`)
 
 ### Scope of Inspection
@@ -115,7 +115,7 @@ python3 td2/atelier-routage.py --rates    # rate table rebuilt from the traces
 python3 td2/qa/verify-td2.py              # checks pair_c_rates, pair_c_simulator
 ```
 
-`pair_c_rates` parses the rate table out of `td2/pair-c/step3-report-section.md` and
+`pair_c_rates` parses the rate table out of `td2/C-routing/step3-report-section.md` and
 compares it to the traces cell by cell, so the published table and the data cannot drift
 apart unnoticed.
 

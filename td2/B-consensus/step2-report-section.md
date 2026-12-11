@@ -1,7 +1,7 @@
 ## 3. Step 2: Wrong consensus (Pair B: Baptiste Noailhac, Jean Jaunet; support: Romain Thepaut)
 
 **Source:** Real TD 1 traces (`td2/traces-td1.csv`, 104 rows, all `nature = real`), taking the last attempt per `(provider, model)` pair to form 100 cells. All results below come directly from our runs, except for the synthetic `DEMO-VOTE` illustration (explicitly labeled as such).  
-**SQL evidence:** `td2/pair-b/step2-wrong-consensus.sql`, executed on `td2/data/boutique.sqlite`.
+**SQL evidence:** `td2/B-consensus/step2-wrong-consensus.sql`, executed on `td2/data/boutique.sqlite`.
 
 ### 3.1 Searching the 100 cells for shared wrong values
 

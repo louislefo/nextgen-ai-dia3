@@ -60,7 +60,7 @@ WHERE date(c.birth_date, '+25 years') <= '2026-09-26'
    both values, which is what makes the pair a boundary probe rather than a duplicate.
 3. For C09 the eligible window is `2000-09-27 <= birth_date <= 2001-09-26`, six customers,
    and the per-customer breakdown totalling 487,980 is in
-   `td2/pair-b/step2-wrong-consensus.sql`, query 4. C003, born exactly 2001-09-26, sits on
+   `td2/B-consensus/step2-wrong-consensus.sql`, query 4. C003, born exactly 2001-09-26, sits on
    the inclusive boundary.
 4. C09 is the case where two models later agreed on a wrong `0` in TD 2. The reference is
    therefore load-bearing for the whole TD 2 argument, which is why it is re-derived by a

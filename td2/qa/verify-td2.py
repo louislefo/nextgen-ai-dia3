@@ -34,9 +34,9 @@ QUESTIONS = TD2 / "questions-td1.json"
 SKELETON = TD2 / "skeleton-multi-llm-en.py"
 SKELETON_TD1 = TD2.parent / "td1" / "skeleton-multi-llm-en.py"
 ROUTER = TD2 / "atelier-routage.py"
-PAIR_B_SQL = TD2 / "pair-b" / "step2-wrong-consensus.sql"
-PAIR_C_AFTER = TD2 / "pair-c" / "simulator-after.jsonl"
-PAIR_C_REPORT = TD2 / "pair-c" / "step3-report-section.md"
+PAIR_B_SQL = TD2 / "B-consensus" / "step2-wrong-consensus.sql"
+PAIR_C_AFTER = TD2 / "C-routing" / "simulator-after.jsonl"
+PAIR_C_REPORT = TD2 / "C-routing" / "step3-report-section.md"
 REVIEWS = TD2.parent / "reviews"
 
 # Fingerprint published in README.md section 4 (seed 20260925).

@@ -1,7 +1,7 @@
 ## 4. Step 3: Routing rule (Pair C)
 
 **Source:** real TD 1 traces (`td2/traces-td1.csv`, 104 rows, `nature = real`), last attempt per (provider, model, case), giving 100 cells, the same rule as Pairs A and B. Prices come from `td1/portefeuille-modeles-2026-09-28.csv`. Simulator outputs are labelled `nature = simulation`: quota states are scenario inputs, not measurements.
-**Evidence:** `td2/atelier-routage.py` (adapted), `td2/pair-c/simulator-before.jsonl`, `td2/pair-c/simulator-after.jsonl`. You can rebuild the rate table with `python3 atelier-routage.py --rates`.
+**Evidence:** `td2/atelier-routage.py` (adapted), `td2/C-routing/simulator-before.jsonl`, `td2/C-routing/simulator-after.jsonl`. You can rebuild the rate table with `python3 atelier-routage.py --rates`.
 
 ### 4.1 Exact TD 1 rate per family (correct / cases)
 
@@ -50,7 +50,7 @@ Why the checks are what they are:
 
 ### 4.3 Simulator: before and after adaptation
 
-`python3 atelier-routage.py`. Full JSON lines in `pair-c/simulator-before.jsonl` and `pair-c/simulator-after.jsonl`.
+`python3 atelier-routage.py`. Full JSON lines in `C-routing/simulator-before.jsonl` and `C-routing/simulator-after.jsonl`.
 
 | Scenario | Before (supplied, synthetic resources) | After (our rule; the request becomes a family + a use) |
 |---|---|---|

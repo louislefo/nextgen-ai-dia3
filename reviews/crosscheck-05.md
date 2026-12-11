@@ -104,7 +104,7 @@ the abstention set for each quorum.
 2. **C09 is the wrong consensus.** `north-mini-code` and `qwen` both return `0` against a
    reference of 487980, which is 2 votes out of 3, so the panel publishes a wrong figure.
    Two unrelated SQL bugs produce the same value, both through an empty filter wrapped in
-   `COALESCE(SUM(...), 0)`. Diagnosis and delta SQL in `td2/pair-b/`.
+   `COALESCE(SUM(...), 0)`. Diagnosis and delta SQL in `td2/B-consensus/`.
 3. **The three abstentions of the 2-of-3 panel are C10, C17 and C19**, each a 1-1-1 split.
    C04 and C05 are unanimous 5/5 and correct; C11 reaches a correct consensus at 446690
    with 2 votes.
