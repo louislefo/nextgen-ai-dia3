@@ -1,95 +1,84 @@
-# TD 3: Cost Quantification, Configuration Benchmarking & Architectural Decision
+# TD 3: quantify and decide
 
-**Sub-group**: DIA 3 - Group 2  
-**Institution**: ESILV - Major Data & Artificial Intelligence (Year 4 / S7)  
-**Course**: Next-Generation AI - Trustworthy Generative AI (Didier Parisot)  
-**Session Date**: 2026-12-11  
-**Pack Version**: `2026-11-18-students-5`  
-**Official Assignment**: `students/kit-td1/enonce-td3-en.html`  
+**Sub-group**: DIA 3 - Group 2 · **Session**: 2026-12-11 · **Pack**: `2026-12-10-students-6`
+**Assignment**: <https://storage.googleapis.com/docs.g.quanticfactory.io/ESILV/next-generation-ai/latest/students/kit-td1/enonce-td3-en.html>
 
----
+Every figure of this folder is computed from the traces of the repository and the prices of the day. No network call, no key, Python standard library only.
 
-## 1. Overview and Core Objectives
+## Rebuild the table
 
-TD 3 concludes the module by synthesizing technical accuracy, voting consensus, and operational economics into a production architectural decision for a named business use case.
-
-Key objectives:
-1. **Configuration Costing & Accounting**: Building a multi-configuration benchmark table with dual-column cost tracking (API-equivalent token cost vs real cash expenditure) across five distinct serving strategies.
-2. **Operational Decision for a Named Use Case**: Contextualizing model reliability against the financial and reputational cost of an error for a specific operational deployment.
-3. **The Three-Slide Pitch & In-Person Defense**: Presenting the engineering recommendation on three concise slides and proving live at your table where every metric originates from stored trace records.
-
----
-
-## 2. Session Schedule & Evaluation Structure
+From the root of the repository, on a fresh clone:
 
 ```
-+---------------------------------------------------------------------------------------+
-| 13:30 - 14:30 | Step 1: Configuration Benchmarking Table & Cost Accounting           |
-+---------------------------------------------------------------------------------------+
-| 14:30 - 15:15 | Step 2: Named Use Case Decision & Three-Slide Pitch Preparation       |
-+---------------------------------------------------------------------------------------+
-| 15:15 - 15:30 | Break                                                                 |
-+---------------------------------------------------------------------------------------+
-| 15:30 - 17:30 | Step 3: In-Person Table Review with Course Instructors (C1, C2, C3)   |
-+---------------------------------------------------------------------------------------+
-| 17:30 - 17:45 | Final Marking of the Session                                          |
-+---------------------------------------------------------------------------------------+
-| 17:45 - 18:00 | Individual Final Quiz on Moodle (15 minutes)                          |
-+---------------------------------------------------------------------------------------+
+python td3/build_table.py
 ```
 
----
+The command rewrites the three CSV files below and prints the table. `python td3/build_table.py --check` writes nothing and fails if a committed file differs from the computation.
 
-## 3. Core Steps and Deliverables
+## Where each file is
 
-### Step 1: The Configuration Table
-Quantify at least five distinct architectural configurations across the 20 benchmark questions:
-1. **Cheapest Single Model**: The lowest-cost model exhibiting 100% accuracy on the specific question family.
-2. **Best Single Model Overall**: The highest-performing standalone model (`openai/gpt-oss-120b`).
-3. **Fixed 2-of-3 Panel Quorum**: Majority vote across `openai/gpt-oss-120b`, `cohere/north-mini-code:free`, and `qwen/qwen3.8-27b` ($k=2$).
-4. **3-of-5 Full Quorum**: Majority vote across all five evaluated models ($k=3$).
-5. **Sub-group Dynamic Routing Policy**: The adaptive routing rule developed in TD 2.
+| File | Content | Step |
+|---|---|---|
+| `td3/day-prices.csv` | data of the day, as received at 13:30: dated prices of the paid routes, two updated on 2026-12-02 | material |
+| `td3/traces-day-model.csv`, `td3/traces-day-model.jsonl` | data of the day, as received: 20 replayed trace lines of `inclusionai/ling-3.0-flash-sante:free` | material |
+| `td3/modified-case-en.md` | the modified case of the day, as received | material |
+| `td3/build_table.py` | the file that computes the table | 1 |
+| `td3/configuration-comparison-en.csv` | **the configuration table**: one line per configuration | 1 |
+| `td3/cost-calculation-en.csv` | one line per call of each configuration: tokens, dated price, cost, trace cell | 1 |
+| `td3/outcomes-by-question.csv` | one line per configuration and question: value kept, reference, right / wrong / no answer | 1, 2 |
+| `td3/actual-spend-evidence.csv` | what proves the real spend when `cost_native` is empty | 1 |
 
-*Costing Accounting Contract*:
-- **API-Equivalent Cost**: Theoretical expenditure based on public per-million token pricing from `portefeuille-modeles-2026-09-28.csv`.
-- **Real Spend**: Actual cash paid out during experiments (zero for free tiers/promotional grants).
-- All pricing must be explicitly dated and sourced.
+Inputs read outside `td3/`: `td1/traces-td1.csv` (104 real calls of 2026-10-21), `td1/reference-td1.csv`, the vote `vote_k_sur_n` of `td2/skeleton-multi-llm-en.py` and the routing rule `choose` of `td2/atelier-routage.py`. The vote and the rule are imported, not copied: line 6 is the rule of the repository.
 
-### Step 2: The Business Decision & Three-Slide Pitch
-Select and formalize a specific business use case:
-- **Internal Analytics Dashboard** (Low stakes): Internal operational reporting where an error carries low financial impact.
-- **Customer-Facing Self-Service** (Medium stakes): Directly visible client figures where hallucinations harm brand reputation.
-- **Financial Payout & Billing Engine** (Critical stakes): Automated financial transactions where errors result in immediate monetary loss.
+## The table of the day (Step 1, pair A)
 
-*The Three Slides*:
-- **Slide 1: Operational Context & Use Case**: Defined use case, error cost quantification, latency tolerance, and risk profile.
-- **Slide 2: Configuration Benchmark Matrix**: Comparative table displaying accuracy, median latency, token costs, cash spend, and abstention rates across the five configurations.
-- **Slide 3: Recommended Architecture & Production Policy**: The chosen configuration justified by error economics, safety checks, failover rules, and explicit documentation of what the 20-question benchmark does not cover.
+Prices of the day, `td3/day-prices.csv`, USD excluding tax per million tokens, source <https://console.groq.com/docs/models>, dated 2026-12-02:
 
-### Step 3: In-Person Table Review
-The instructor conducts table reviews from 15:30 to 17:30:
-- Screen inspection of the live repository, configuration table, and three slides.
-- Spot checks requiring students to trace specific figures back to exact lines in `traces-td1.csv` and SQL execution logs.
-- Evaluation on criteria **C1** (Costing accuracy and trace evidence), **C2** (Relevance of the use case decision), and **C3** (Clarity and transparency of limitations).
+| Model | Paid route | Input | Output | Status |
+|---|---|---:|---:|---|
+| `openai/gpt-oss-120b` | Groq Developer | 0.33 | 0.71 | updated (kit of 2026-10-05: 0.15 / 0.60) |
+| `openai/gpt-oss-20b` | Groq Developer | 0.17 | 0.36 | updated (kit of 2026-10-05: 0.075 / 0.30) |
+| `qwen/qwen3.8-27b` | Groq Developer | 0.80 | 4.00 | unchanged |
+| `cohere/north-mini-code:free` | none for the exact same model | N/A | N/A | not documented (2026-10-14) |
+| `dots-studio/dots-3-note-preview:free` | none for the exact same model | N/A | N/A | not documented (2026-10-14) |
+| `inclusionai/ling-3.0-flash-sante:free` (day model) | none: no endpoint serves this model | N/A | N/A | not documented (2026-12-02) |
 
----
+Extract of `td3/configuration-comparison-en.csv` (the CSV has every column: panel, nature, price date and source, trace files, limitations):
 
-## 4. Expected Artifacts in this Directory
+| Line | Configuration | Attempts | Refused | Known usage | Costed | Coverage | Input / output tokens | API equivalent, USD | Known subtotal, USD | API equivalent per question, USD | Real spend, USD | Right / wrong / no answer |
+|---:|---|---:|---:|---:|---:|---:|---|---:|---:|---:|---:|---|
+| 1 | `openai/gpt-oss-20b` alone | 20 | 0 | 20 | 20 | 20/20 | 12,814 / 5,323 | 0.00409466 | not needed | 0.000204733 | N/A | 18 / 2 / 0 |
+| 2 | `openai/gpt-oss-120b` alone | 20 | 0 | 20 | 20 | 20/20 | 12,814 / 4,965 | 0.00775377 | not needed | 0.0003876885 | N/A | 20 / 0 / 0 |
+| 3 | day model alone (replay) | 20 | 0 | 20 | 0 | 0/20 | 12,958 / 2,527 | N/A | N/A | N/A | 0 | 18 / 2 / 0 |
+| 4 | 2-of-3 quorum of TD 2: 120b, north-mini-code, qwen | 64 | 6 | 58 | 38 | 38/58 | 35,356 / 9,952 | N/A | 0.02679617 | N/A | N/A | 16 / 1 / 3 |
+| 5 | 2-of-3 quorum of the day: 120b, 20b, day model (real + replay) | 60 | 0 | 60 | 40 | 40/60 | 38,586 / 12,815 | N/A | 0.01184843 | N/A | N/A | 20 / 0 / 0 |
+| 6 | routing rule of TD 2 | 20 | 0 | 20 | 20 | 20/20 | 12,768 / 4,848 | 0.00882905 | not needed | 0.0004414525 | N/A | 20 / 0 / 0 |
+| 7 | 3-of-5 quorum of the five TD 1 models (optional) | 104 | 6 | 98 | 58 | 58/98 | 60,028 / 20,157 | N/A | 0.03089083 | N/A | N/A | 17 / 0 / 3 |
 
-```text
-td3/
-├── README.md                           # TD 3 specification and preparation guide
-├── configuration-comparison-en.csv     # Multi-configuration accuracy and cost matrix
-├── cost-calculation-en.csv             # Token consumption and pricing breakdown worksheet
-└── slides/                             # Final three-slide presentation deck (PDF / Markdown / HTML)
+How to read it:
+
+- **Attempts** count every call: the 4 retries of `qwen/qwen3.8-27b` and each member of a quorum. The 6 refused calls are the HTTP 429 of qwen (C16 twice, C18, C19, C20 twice): they stay in the attempts, they have no token counter and they cost 0.
+- **N/A** on lines 3, 4, 5 and 7: one model of the line has no dated price for the exact same model. The known subtotal is the sum of the calls that can be costed. It is not the cost of the configuration and it is not divided by 20.
+- **Cost per question** = total / 20 questions asked, on the lines whose total is complete.
+- **Real spend** is a separate column, never added to the API equivalent. OpenRouter lines carry `cost_native = 0` in the trace: 0 is a measurement. Groq lines have an empty `cost_native` and the repository holds no dated proof of the plan of the account: the real spend is N/A (`td3/actual-spend-evidence.csv`), it is not 0.
+- **Line 3 and line 5**: the 20 lines of the day model are replayed (run of 2026-09-25). They keep their counters and are not a consumption of the day.
+- **Line 6**: the rule calls one model per question: `gpt-oss-20b` on 8 questions (F1, F2b, F1+F2b), `qwen3.8-27b` on 4 (F3), `gpt-oss-120b` on 8 (F2 and its combinations). The list is in `td3/outcomes-by-question.csv`, lines with `line = 6`. At the prices of the day the rule costs more per question than `gpt-oss-120b` alone (0.0004414525 against 0.0003876885): it sends the product-list questions to qwen, whose output price is 4.00 USD per million. The rule of TD 2 ordered the models by size because every route was free; it did not read a price.
+- No model was replaced in TD 1: lines 1 to 6 use the models of the assignment.
+- Every count is an observation of this batch of 20 questions.
+
+## One call computed by hand
+
+Question **C11**, model **`openai/gpt-oss-120b`** (Groq), trace line `td1/traces-td1.csv`, `cell_id = groq:openai/gpt-oss-120b:C11`, attempt 1, HTTP 200.
+
+| Quantity | Value | Where it is read |
+|---|---|---|
+| Input tokens | 632 | column `tokens_prompt` of the trace line |
+| Output tokens | 419 | column `tokens_completion`; the 316 of `tokens_reasoning` are already inside, they are not added |
+| Input price | 0.33 USD per million | `td3/day-prices.csv`, Groq Developer, 2026-12-02 |
+| Output price | 0.71 USD per million | same line |
+
+```
+(632 x 0.33 + 419 x 0.71) / 1,000,000 = (208.56 + 297.49) / 1,000,000 = 0.00050605 USD excluding tax
 ```
 
----
-
-## 5. Preparation Checklist
-
-Before the start of TD 3 on 11 December 2026:
-- [ ] Confirm all members have reviewed the token consumption metrics in `traces-td1.csv`.
-- [ ] Validate model pricing in `portefeuille-modeles-2026-09-28.csv`.
-- [ ] Align on the candidate business use case and error cost formula.
-- [ ] Prepare template files in `templates/` and link to [reports/td3.md](file:///c:/Users/louis/OneDrive/Desktop/Esilv/A4/Nextgen%20IA/nextgen-ai-dia3/reports/td3.md).
+The same call is in `td3/cost-calculation-en.csv` (line 2, C11): `api_equivalent_usd_ex_tax = 0.00050605`. Real spend of this call: N/A (`cost_native` empty, no dated proof of the plan in the repository). At the kit prices of 2026-10-05 the same call gave (632 x 0.15 + 419 x 0.60) / 1,000,000 = 0.0003462 USD: a table prepared with these prices is wrong today.

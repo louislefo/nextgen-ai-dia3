@@ -1,0 +1,2 @@
+provider,actual_spend_usd_ex_tax,evidence,date_checked
+groq,N/A,"cost_native is empty on every Groq line of td1/traces-td1.csv and no dated proof of the Groq plan of the account is in the repository: real spend stays N/A (write 0 here only with the path of a dated proof of the Free plan)",2026-12-11
