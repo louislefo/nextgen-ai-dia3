@@ -1,6 +1,6 @@
 # Cross-review of B's decision
 
-Decision draft by Baptiste Noailhac (`27f46cc`). Romain Thepaut prepared
+Decision draft by Baptiste Noailhac (`27f46cc`). Jean Jaunet and Romain Thepaut prepared
 the reproduction on the integration branch. The [plan](PLAN.md#4-cross-review-1445-to-1515)
 assigns Louis Le Forestier and Maxime Laurent to this review.
 
