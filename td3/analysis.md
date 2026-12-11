@@ -58,16 +58,16 @@ The frequency our decision uses is the frequency of wrong answers of line 2: **0
 | Line 2, `gpt-oss-120b` alone | 0 of 20 | 0 % | 0 % to 16.1 % |
 | Line 1, `gpt-oss-20b` alone | 2 of 20 | 10 % | 2.8 % to 30.1 % |
 
-**The decision read again at the upper bound, 16.1 %** (0.1611):
+**The decision read again at the upper bound, 16.1 %** (approximately 0.161130).
 
-- `gpt-oss-120b` alone, **with no check**: 0.0003876885 + 0.1611 x 200 = **32.23 USD per question**. The cost of the calls no longer counts. One model alone is not acceptable for this use case.
-- `gpt-oss-120b` alone, **with its deterministic check**: a wrong value stopped by the check becomes an abstention at 2 USD: 0.0003876885 + 0.1611 x 2 = **0.32 USD per question**. This assumes that the check stops every wrong value, which our 20 questions do not measure.
+- `gpt-oss-120b` alone, **with no check** gives 0.0003876885 + 0.161130 × 200 ≈ **32.23 USD per question**. The error cost dominates the call cost.
+- **With the deterministic check**, a stopped error becomes an abstention at 2 USD. The total is 0.0003876885 + 0.161130 × 2 ≈ **0.32 USD per question** if the check catches every wrong value. Measuring this detection rate requires a separate test.
 
-**Does the recommendation hold?** Yes, with its check, and only with it. The observed total, 0.0003876885 USD per question, is the favourable end of a range that goes up to 32.23 USD without the check. The two intervals of the table overlap between 2.8 % and 16.1 %: twenty questions do not prove that `gpt-oss-120b` has a lower error rate than `gpt-oss-20b`. They show 0 against 2 wrong answers on this batch.
+The recommendation still depends on the deterministic check. The two Wilson intervals overlap between 2.8 % and 16.1 %. The comparison measures 0 and 2 wrong answers on this batch.
 
 ## 4. The limits
 
-1. **The 20 questions are not independent and are not drawn from real traffic.** They are written for the lab, on one database and one schema, in a few families; 8 of them carry the same kind of condition, an age on a reference date (C02, C08, C09, C11, C15, C16, C17, C19). The Wilson interval assumes independent draws: the real uncertainty is wider than 0 % to 16.1 %.
+1. **The 20 questions share one laboratory database and a few query families.** Eight have an age condition on a reference date (C02, C08, C09, C11, C15, C16, C17, C19). The Wilson calculation assumes independent draws. Here it serves as a sensitivity check, and estimation of a production error rate requires a representative sample of real traffic.
 2. **The reference values exist only on this test bench.** Right and wrong are known here because our sub-group computed 20 references. For a new question in production no reference exists: the deterministic check of the recommendation has to be written for each question family, and a sample has to be verified by a person.
 3. **The lines of the day model are replayed.** Its 20 lines come from a run of 2026-09-25 that we did not make: we did not observe its availability or its latency, and no endpoint serves it today. Lines 3 and 5 are not a consumption of the day.
 4. **Twenty questions give no general error rate, no permanent ranking of the models and no error bound guaranteed by a quorum.** One run per model, on one day (2026-10-21), at temperature 0. The quorum of TD 2 published a wrong value on C09 with k reached.

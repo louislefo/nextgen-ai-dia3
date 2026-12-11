@@ -40,6 +40,7 @@ import csv
 import importlib.util
 import sys
 from decimal import Decimal
+from io import StringIO
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -76,6 +77,8 @@ CONFIGURATIONS = [
 
 def load_module(name: str, path: Path):
     spec = importlib.util.spec_from_file_location(name, path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"Cannot load {name} from {path}")
     module = importlib.util.module_from_spec(spec)
     sys.modules[name] = module
     spec.loader.exec_module(module)
@@ -393,11 +396,12 @@ def build(withdrawn=None):
     return table, call_lines, outcome_lines
 
 
-def write(path: Path, columns: list, lines: list) -> None:
-    with open(path, "w", newline="", encoding="utf-8") as fh:
+def csv_text(columns: list, lines: list) -> str:
+    with StringIO(newline="") as fh:
         writer = csv.DictWriter(fh, fieldnames=columns, lineterminator="\n")
         writer.writeheader()
         writer.writerows(lines)
+        return fh.getvalue()
 
 
 def main() -> int:
@@ -407,6 +411,8 @@ def main() -> int:
     parser.add_argument("--check", action="store_true",
                         help="do not write: fail if the committed files differ from the computation")
     args = parser.parse_args()
+    if args.check:
+        sys.dont_write_bytecode = True
     prefix = "modified-case-" if args.withdrawn else ""
     table, call_lines, outcome_lines = build(args.withdrawn)
     targets = [(TD3 / f"{prefix}configuration-comparison-en.csv", TABLE_COLUMNS, table),
@@ -414,15 +420,13 @@ def main() -> int:
                (TD3 / f"{prefix}outcomes-by-question.csv", OUTCOME_COLUMNS, outcome_lines)]
     status = 0
     for path, columns, lines in targets:
+        csv_content = csv_text(columns, lines)
         if args.check:
-            tmp = path.with_suffix(".check.tmp")
-            write(tmp, columns, lines)
-            same = path.exists() and tmp.read_bytes() == path.read_bytes().replace(b"\r\n", b"\n")
-            tmp.unlink()
+            same = path.is_file() and path.read_text(encoding="utf-8") == csv_content
             print(("OK   " if same else "DIFF ") + path.relative_to(ROOT).as_posix())
             status |= 0 if same else 1
         else:
-            write(path, columns, lines)
+            path.write_bytes(csv_content.encode("utf-8"))
             print("wrote", path.relative_to(ROOT).as_posix())
     print()
     print(f"{'line':<5}{'attempts':>9}{'refused':>8}{'known':>6}{'costed':>7}{'in':>7}{'out':>7}"

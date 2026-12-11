@@ -79,9 +79,9 @@ def main():
         print(f"{wrong} wrong of 20: {lo * 100:.1f} % to {hi * 100:.1f} %  (upper bound {hi:.6f})")
     _, hi0 = wilson(int(l2["incorrect"]))
     lo2, hi2 = wilson(int(l1["incorrect"]))
-    print(f"\nline 2 read again at its upper bound {hi0:.4f}:")
-    print(f"  no check:   {c2} + {hi0:.4f} x {ERROR_USD} = {float(c2) + hi0 * float(ERROR_USD):.4f} USD per question")
-    print(f"  with check: {c2} + {hi0:.4f} x {ABSTENTION_USD} = {float(c2) + hi0 * float(ABSTENTION_USD):.4f} USD per question "
+    print(f"\nline 2 read again at its upper bound {hi0:.6f}:")
+    print(f"  no check:   {c2} + {hi0:.6f} x {ERROR_USD} = {float(c2) + hi0 * float(ERROR_USD):.4f} USD per question")
+    print(f"  with check: {c2} + {hi0:.6f} x {ABSTENTION_USD} = {float(c2) + hi0 * float(ABSTENTION_USD):.4f} USD per question "
           f"(a wrong value stopped by the check becomes an abstention)")
     print(f"line 1 at its bounds {lo2:.4f} and {hi2:.4f}: "
           f"{float(c1) + lo2 * float(ERROR_USD):.4f} to {float(c1) + hi2 * float(ERROR_USD):.4f} USD per question")
