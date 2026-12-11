@@ -11,7 +11,7 @@ each model, 5,323 output tokens for 20b and 4,965 for 120b. Applying
 0.0003876885 USD per question. There are two additional errors with 20b and
 zero abstentions in either row. The break-even value is
 `(0.0003876885 - 0.000204733) / (2 / 20) = 0.001829555 USD`, in agreement
-with [the analysis](analysis.md).
+with [the analysis](analysis.md). 
 
 The upper-bound calculation agrees with 32.23 USD at full Wilson precision.
 The displayed rate was rounded too early to reproduce the amount. The
