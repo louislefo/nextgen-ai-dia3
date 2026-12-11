@@ -9,25 +9,19 @@ reference is compared AFTER the decision: the vote never receives it.
 """
 import argparse
 import csv
-import importlib.util
 import json
 import sys
 from pathlib import Path
 from types import SimpleNamespace
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from nextgen_ai.voting import vote_k_sur_n  # noqa: E402
 
 PANEL = [
     ("groq", "openai/gpt-oss-120b"),
     ("openrouter", "cohere/north-mini-code:free"),
     ("groq", "qwen/qwen3.8-27b"),
 ]
-
-
-def load_vote():
-    spec = importlib.util.spec_from_file_location("student_skeleton", Path(__file__).with_name("skeleton-multi-llm-en.py"))
-    module = importlib.util.module_from_spec(spec)
-    sys.modules[spec.name] = module
-    spec.loader.exec_module(module)
-    return lambda proposals, k: module.Orchestrateur.vote_k_sur_n(None, proposals, k)
 
 
 def proposals_for(rows, case, nature):
@@ -70,7 +64,6 @@ def main():
     parser.add_argument("--case", default="C01")
     parser.add_argument("--nature", choices=["real", "replay", "simulation"], default="real")
     args = parser.parse_args()
-    vote = load_vote()
     try:
         if args.traces:
             with args.traces.open(encoding="utf-8", newline="") as handle:
@@ -81,7 +74,7 @@ def main():
             refs = {int(r["reference"]) for r in relevant if r.get("reference") not in {None, ""}}
             if len(refs) > 1:
                 raise ValueError("Conflicting references: check the experiment before voting.")
-            result = evaluate(vote, proposals_for(rows, args.case, args.nature), next(iter(refs), None))
+            result = evaluate(vote_k_sur_n, proposals_for(rows, args.case, args.nature), next(iter(refs), None))
             print(json.dumps({"case": args.case, "nature": args.nature, "n": 3, "k": 2, **result}))
         else:
             # Synthetic values in cents. These are not results on the shop data.
@@ -95,7 +88,7 @@ def main():
                                              verdict="executed" if v is not None else "error")
                              for (p, m), v in zip(PANEL, values)]
                 print(json.dumps({"example": name, "nature": "simulation", "n": 3, "k": 2,
-                                  **evaluate(vote, proposals, reference)}))
+                                  **evaluate(vote_k_sur_n, proposals, reference)}))
     except (NotImplementedError, ValueError) as exc:
         print(str(exc), file=sys.stderr)
         return 2

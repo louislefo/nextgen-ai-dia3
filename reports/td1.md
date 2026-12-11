@@ -11,9 +11,7 @@
 
 The first lab session evaluated the empirical capabilities, syntax reliability, rate-limit resilience, and token economics of five authorized free language models across twenty structured e-commerce revenue queries executed against `data/boutique.sqlite`. 
 
-The session verified the core premise of Trustworthy Generative AI:
-1. **Frontier open-weights models** (`openai/gpt-oss-120b`) achieve flawless accuracy (20/20, 100%) but consume substantial token budgets and reasoning overhead.
-2. **Compact models** (`openai/gpt-oss-20b` at 18/20, `dots-3-note-preview` at 15/20, `cohere/north-mini-code` at 13/20, and `qwen3.8-27b` at 13/20) introduce failure modes ranging from rate-limiting saturation (HTTP 429), syntax enclosure hallucinations (markdown code fences), and domain-specific logic flaws (calendar date age arithmetic).
+On this batch, `openai/gpt-oss-120b` answered all 20 questions correctly. The other models answered 13 to 18 correctly. The recorded failures include HTTP 429 responses, SQL rejected before execution, and incorrect age calculations. See the [comparison by model and question](../td1/model-question-comparison-en.csv) and [the recorded attempts](../td1/traces-td1.csv).
 
 ---
 
@@ -56,13 +54,9 @@ A rigorous taxonomy distinguishes observable facts from hypotheses:
   `Rate limit reached for model qwen/qwen3.8-27b in organization org_... on output tokens per minute (OTPM): Limit 1000, Used 865, Requested 186`.
 - **Cause**: Groq enforces an aggressive 1,000 OTPM limit on the free tier for this model. Consecutive sequential calls exhausted the per-minute token refill window, leaving the cell in `not_executed` status as per the protocol retry bounds.
 
-### Category 2: Formatting Instruction Violation (Observed Facts)
+### Category 2: Incomplete SQL rejected before execution
 - **Model**: `openrouter:dots-studio/dots-3-note-preview:free` on cases **C09** and **C17**.
-- **Evidence**: The model returned SQL wrapped in markdown backticks:
-  ```sql
-  SELECT COALESCE(...)
-  ```
-- **Cause**: The read-only SQLite sandbox authorizer requires raw executable SQL without markdown formatting. The parser strictly rejected the token ````sql`, resulting in `sql_rejected`.
+- Both responses reached 1,024 completion tokens and contained an opening ` ```sql ` fence followed by incomplete SQL. Neither response supplied a complete fenced query for the runner to extract. The attempts were recorded as `sql_rejected` with `not_select`. [Dots traces, C09 and C17](../td1/traces-E.csv).
 
 ### Category 3: Semantic Logic Errors on Completed Age (Observed Facts & Hypotheses)
 - **Models**: `cohere/north-mini-code:free` (C02, C08, C09, C10, C11), `qwen/qwen3.8-27b` (C09, C10), `openai/gpt-oss-20b` (C02, C11).

@@ -1,9 +1,11 @@
 # TD 3: quantify and decide
 
-**Sub-group**: DIA 3 - Group 2 · **Session**: 2026-12-11 · **Pack**: `2026-12-10-students-6`
+**Sub-group**: DIA 3 - Group 2 · **Session**: 2026-12-11 · **Pack**: `2026-12-11-students-7`
 **Assignment**: <https://storage.googleapis.com/docs.g.quanticfactory.io/ESILV/next-generation-ai/latest/students/kit-td1/enonce-td3-en.html>
 
 Every figure of this folder is computed from the traces of the repository and the prices of the day. No network call, no key, Python standard library only.
+
+The SHA-256 digests of the four local inputs match the [official files of the day](https://storage.googleapis.com/docs.g.quanticfactory.io/ESILV/next-generation-ai/latest/students/td3-day/index.html).
 
 ## Rebuild the tables
 
@@ -44,7 +46,7 @@ Pre-review snapshot `2e9661f`. Reviewed baseline
 | `td3/slide3-sources.md` | trace and calculation links for the third slide | 6 |
 | `reports/td3.md` | session report and recorded contributions | hand-in |
 
-Inputs read outside `td3/`: `td1/traces-td1.csv` (104 real calls of 2026-10-21), `td1/reference-td1.csv`, the vote `vote_k_sur_n` of `td2/skeleton-multi-llm-en.py` and the routing rule `choose` of `td2/atelier-routage.py`. The vote and the rule are imported, not copied: line 6 is the rule of the repository.
+The build reads [the 104 TD1 calls](../td1/traces-td1.csv) and [the reference values](../td1/reference-td1.csv). It imports [`vote_k_sur_n`](../nextgen_ai/voting.py) and the [TD2 routing rule](../td2/routing.py) used by the TD2 workshops.
 
 ## The table of the day (Step 1, pair A)
 

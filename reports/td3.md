@@ -1,6 +1,6 @@
 # TD3 report
 
-**DIA 3 · Group 2 · 11 December 2026 · Pack `2026-12-10-students-6`**
+**DIA 3 · Group 2 · 11 December 2026 · Pack `2026-12-11-students-7`**
 
 ## What we measured
 
@@ -18,7 +18,7 @@ The day quorum returned 20 correct answers. Its API total remains N/A
 because the replayed model has no dated price. The TD2 quorum returned
 16 correct answers, one wrong answer and three abstentions. In C09,
 North and Qwen both vote for 0 because their age filters return an empty
-set. The [reference](../td1/reference-td1.csv) is 487980. The
+set. The [reference for C09](../td1/reference-td1.csv#L10) is 487980 cents. The
 [three slides](../td3/slides/slides.md) show the model matrix, quorum
 outcomes and the decision.
 

@@ -12,8 +12,8 @@ Inputs (never modified):
     td3/day-prices.csv          dated prices of the paid routes (two updated on 2026-12-02)
     td3/actual-spend-evidence.csv  proof of the plan used when cost_native is empty
     td1/reference-td1.csv       the 20 reference values (read AFTER the vote, never by it)
-    td2/skeleton-multi-llm-en.py   vote_k_sur_n of TD 2 (imported, not copied)
-    td2/atelier-routage.py         routing rule of TD 2 (imported, not copied)
+    nextgen_ai/voting.py        quorum vote shared with TD 2
+    td2/routing.py              routing rule of TD 2
 
 Outputs:
     td3/configuration-comparison-en.csv   one line per configuration
@@ -37,14 +37,18 @@ from __future__ import annotations
 
 import argparse
 import csv
-import importlib.util
 import sys
+from collections import defaultdict
 from decimal import Decimal
 from io import StringIO
 from pathlib import Path
 from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from nextgen_ai.voting import vote_k_sur_n  # noqa: E402
+from td2 import routing  # noqa: E402
+
 TD3 = ROOT / "td3"
 TRACES_TD1 = ROOT / "td1" / "traces-td1.csv"
 TRACES_DAY = TD3 / "traces-day-model.csv"
@@ -73,16 +77,6 @@ CONFIGURATIONS = [
     (6, "routing rule of TD 2", "routing", [], None),
     (7, "3-of-5 quorum of the five TD 1 models (optional line)", "quorum", [G120, G20, QWEN, NORTH, DOTS], 3),
 ]
-
-
-def load_module(name: str, path: Path):
-    spec = importlib.util.spec_from_file_location(name, path)
-    if spec is None or spec.loader is None:
-        raise ImportError(f"Cannot load {name} from {path}")
-    module = importlib.util.module_from_spec(spec)
-    sys.modules[name] = module
-    spec.loader.exec_module(module)
-    return module
 
 
 def key_of(row) -> tuple:
@@ -207,20 +201,19 @@ def cost_call(row, prices, spend_evidence) -> dict:
 
 class Bench:
     def __init__(self, withdrawn=None):
-        self.rows = load_traces()
+        self.traces_by_cell = defaultdict(list)
+        for row in load_traces():
+            self.traces_by_cell[key_of(row), row["case_id"]].append(row)
         self.prices = load_prices()
         self.spend_evidence = load_spend_evidence()
         self.reference = load_reference()
         self.withdrawn = withdrawn  # model id, e.g. "openai/gpt-oss-120b"
-        skeleton = load_module("td2_skeleton", ROOT / "td2" / "skeleton-multi-llm-en.py")
-        self.vote = lambda proposals, k: skeleton.Orchestrateur.vote_k_sur_n(None, proposals, k)
-        self.routing = load_module("td2_routage", ROOT / "td2" / "atelier-routage.py")
 
     def calls(self, key, case) -> list:
         """Every call sent to the model for the question, in trace order."""
         if self.withdrawn and key[1] == self.withdrawn:
             return [refused_call(key, case)]
-        return [r for r in self.rows if key_of(r) == key and r["case_id"] == case]
+        return self.traces_by_cell.get((key, case), [])
 
     def last(self, key, case):
         """Last attempt of the cell: it settles the verdict (same rule as TD 2)."""
@@ -250,24 +243,23 @@ class Bench:
             value = self.value_of(self.last(key, case))
             proposals.append(SimpleNamespace(provider=key[0], model_requested=key[1], value=value,
                                              verdict="executed" if value is not None else "error"))
-        result = self.vote(proposals, k)  # the vote never reads the reference
+        result = vote_k_sur_n(proposals, k)  # the vote never reads the reference
         detail = f"{result['votes']} vote(s) for the leading value, k={k}"
         return calls, (result["value"] if result["consensus"] else None), detail
 
     def route(self, case):
-        """Model called by the TD 2 rule (td2/atelier-routage.py, choose) for the question."""
-        rt = self.routing
-        family = next(f for f, cells in rt.FAMILIES.items() if case in cells)
-        resources = [dict(r) for r in rt.RESOURCES]
+        """Model calls and final outcome under the TD2 routing rule."""
+        family = next(f for f, cells in routing.FAMILIES.items() if case in cells)
+        resources = [dict(r) for r in routing.RESOURCES]
         for r in resources:
             if self.withdrawn and r["trace_model"] and r["trace_model"].endswith(":" + self.withdrawn):
                 r["available"] = False  # withdrawn: no refill (reset_minutes stays None)
         # use does not change the model called, only the check; no paid budget in the lab
         request = {"family": family, "use": "customer", "can_wait": True,
                    "deadline_minutes": 120, "budget": 0.0}
-        eligible = [r for r in resources if rt.evidence(r, family)[0]]
+        eligible = [r for r in resources if routing.evidence(r, family)[0]]
         first = min(eligible, key=lambda r: (r["cash"], r["allocation"], r["preference"])) if eligible else None
-        decision = rt.choose(request, resources)
+        decision = routing.choose(request, resources)
         calls = []
         if first and not first["available"]:
             # the rule sends the question to its first model, the call is refused (HTTP 404)

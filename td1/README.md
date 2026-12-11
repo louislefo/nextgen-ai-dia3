@@ -5,7 +5,7 @@
 **Course**: Next-Generation AI - Trustworthy Generative AI (Didier Parisot)  
 **Session Date**: 2026-10-21  
 **Pack Version**: `2026-10-14-students-1`  
-**Official Assignment**: `students/kit-td1/enonce-td1-en.html`  
+**Official Assignment**: [TD1 assignment](https://storage.googleapis.com/docs.g.quanticfactory.io/ESILV/next-generation-ai/latest/students/kit-td1/enonce-td1-en.html)
 
 ---
 
@@ -48,9 +48,9 @@ Execution was assigned to dedicated operators using personal API keys:
 |---|---|---|---|---|---|---|
 | **Operator A** | Louis Le Forestier | Groq (Free) | `openai/gpt-oss-120b` | MoE (120B params) | **20/20 (100%)** | `traces-A.csv`, `state-A.jsonl` |
 | **Operator B** | Maxime Laurent | Groq (Free) | `openai/gpt-oss-20b` | Dense (20B params) | **18/20 (90%)** | `traces-B.csv`, `state-B.jsonl` |
-| **Operator C** | Baptiste Noailhac | OpenRouter (Free) | `cohere/north-mini-code:free` | Code Specialist | **14/20 (70%)** | `traces-C.csv` |
-| **Operator D** | Jean Jaunet | Groq (Free) | `qwen/qwen3.8-27b` | Dense (27B params) | **17/20 (85%)** | `traces-D.csv`, `state-D.jsonl` |
-| **Operator E** | Alexandre Jullien Gaildraud | OpenRouter (Free) | `dots-studio/dots-3-note-preview:free` | Reasoning Model | **18/20 (90%)** | `traces-E.csv` |
+| **Operator C** | Baptiste Noailhac | OpenRouter (Free) | `cohere/north-mini-code:free` | Code Specialist | **13/20 (65%)** | `traces-C.csv` |
+| **Operator D** | Jean Jaunet | Groq (Free) | `qwen/qwen3.8-27b` | Dense (27B params) | **13/20 (65%)** | `traces-D.csv`, `state-D.jsonl` |
+| **Operator E** | Alexandre Jullien Gaildraud | OpenRouter (Free) | `dots-studio/dots-3-note-preview:free` | Reasoning Model | **15/20 (75%)** | `traces-E.csv` |
 | **Coordinator** | Valentin Gourmelon | Subgroup Hub | Trace auditing, sequential pacing, deduplication | Consolidated `traces-td1.csv` & `.jsonl` |
 | **Auditor / QA** | Romain Thepaut | Cross-Review | Secondary verification and report documentation | `reports/td1.md` |
 
@@ -62,87 +62,33 @@ Execution was assigned to dedicated operators using personal API keys:
 
 ---
 
-## 3. Directory File Manifest
+## 3. Evidence and results
 
-```text
-td1/
-├── data/
-│   ├── boutique.sqlite                 # Verified SQLite database (seed 20260925)
-│   ├── customers.csv                   # Raw customer table dump (60 rows)
-│   ├── orders.csv                      # Raw order records table dump (398 rows)
-│   ├── product.csv                     # Raw product catalog table dump (6 products)
-│   └── manifest.json                   # SHA-256 data integrity checksums
-├── check_access.py                     # Provider connectivity & token quota test suite
-├── compute_references.py               # Deterministic execution script for the 20 reference SQL queries
-├── crosscheck-td1.py                   # Automated cross-check validator comparing model values to references
-├── verify-data.py                      # Cryptographic verification of boutique.sqlite
-├── schema.sql                          # Database relational schema (customers, orders, product)
-├── questions-td1.json                  # Formal JSON definitions of questions C01 through C20
-├── questions-td1-en.md                 # Markdown descriptions and natural language prompt text
-├── modeles-autorises.json              # Whitelist of approved provider and model endpoints
-├── portefeuille-modeles-2026-09-28.csv # Reference model catalog, pricing, and access limits
-├── prompts-en.md                       # Verbatim system prompts and formatting directives
-├── skeleton-multi-llm-en.py            # Primary multi-model orchestration client
-├── reference-td1.csv                   # Ground-truth SQL queries and reference revenue in cents
-├── traces-td1.csv                      # Master log of all 104 inference attempts
-├── traces-td1.jsonl                    # Raw JSONL execution traces with execution fingerprints
-├── model-question-comparison-en.csv    # 100-cell evaluation matrix with verdicts and error causes
-├── five-model-summary-en.csv           # Model accuracy breakdown by question family & commercial costs
-├── traces-A.csv ... traces-E.csv       # Individual operator CSV logs
-└── state-A.jsonl ... state-E.jsonl     # Individual operator resumable state files
+- [Reference values and SQL](reference-td1.csv) with [independent reviews](../reviews/README.md).
+- [Raw attempts in CSV](traces-td1.csv) and [JSONL](traces-td1.jsonl), including retries and failed calls.
+- [Comparison by model and question](model-question-comparison-en.csv), [model summary with prices and family rates](five-model-summary-en.csv), and [prompts as sent](prompts-en.md).
+- [TD1 report](../reports/td1.md) and [models × questions pivot](../td3/slides/slides.md#slide-1-the-models-compared). The pivot also includes the TD3 replay.
+
+The 104 attempts cover 100 cells. Using the last attempt per cell, the five models gave 79 correct answers, 17 incorrect answers, and four questions with no answer. The CSV and report give the individual model results and the causes observed in the traces.
+
+The model summary uses the October prices listed in the [course costing method](https://storage.googleapis.com/docs.g.quanticfactory.io/ESILV/next-generation-ai/latest/students/kit-td1/methode-cout-en.html). The TD3 table uses the [December prices](../td3/day-prices.csv).
+
+## 4. Reproduction commands
+
+Run these commands from the repository root with Python 3.10 or later.
+
+```sh
+python3 td1/verify-data.py
+python3 td1/check_access.py --no-network
+python3 td1/skeleton-multi-llm-en.py --rates --state td1/traces-td1.jsonl
+python3 td2/qa/verify-td2.py
 ```
 
----
+The last command reruns all 20 reference queries and the SQL from the recorded attempts without calling a model. To export a separate replay, choose empty output paths for `--state` and `--out`.
 
-## 4. Key Results and Question Taxonomy
-
-### Empirical Accuracy by Model
-- **`openai/gpt-oss-120b` (Groq)**: 20/20 (100%). Flawless understanding of SQL syntax and date intervals.
-- **`openai/gpt-oss-20b` (Groq)**: 18/20 (90%). Failed on C11 (strict day equality instead of year window) and C17 (omitted required product filter).
-- **`dots-studio/dots-3-note-preview:free` (OpenRouter)**: 18/20 (90%). Failed on C16 and C17 due to syntax formatting (`not_select` markdown wrapping errors).
-- **`qwen/qwen3.8-27b` (Groq)**: 17/20 (85%). Failed on C04, C05, and C10 due to flawed customer age interval logic in SQLite.
-- **`cohere/north-mini-code:free` (OpenRouter)**: 14/20 (70%). Multiple failures on complex age logic (C06, C11, C12, C13, C18, C19) due to invalid `strftime` arithmetic.
-
-### Family Accuracy Breakdown
-1. **Family 1 (Date Periods)**: C01, C02, C03, C14, C15, C20. Overall success rate: **96.7%** (29/30 correct). Highly reliable for all models.
-2. **Family 2 (Age at Reference Date)**: C04, C05, C10, C11, C12, C19. Overall success rate: **73.3%** (22/30 correct). High divergence on `strftime` age calculations.
-3. **Family 2b (Age at Order Date)**: C06, C18. Overall success rate: **80.0%** (8/10 correct). Requires dynamic customer age calculation relative to `orders.date`.
-4. **Family 3 (Product & Category Constraints)**: C07, C08, C09, C13, C16, C17. Overall success rate: **80.0%** (24/30 correct). Errors predominantly caused by missing join clauses or markdown syntax hallucinations.
-
----
-
-## 5. Reproduction Commands
-
-### 1. Database Integrity Check
-```powershell
-python verify-data.py
-```
-*Expected Output*: `OK boutique.sqlite: sha256 matches manifest.json`.
-
-### 2. Verify Provider Credentials & Quotas
-```powershell
-python check_access.py
+```sh
+python3 td1/skeleton-multi-llm-en.py --replay td1/traces-td1.jsonl \
+  --state traces-replay.jsonl --out traces-replay.csv
 ```
 
-### 3. Compute Deterministic Reference Values
-```powershell
-python compute_references.py
-```
-*Output*: Generates and verifies `reference-td1.csv` against `data/boutique.sqlite`.
-
-### 4. Replay Stored Inference Traces (Offline - Zero Network Required)
-```powershell
-python skeleton-multi-llm-en.py --replay traces-td1.jsonl
-```
-
-### 5. Compute Empirical Accuracy Rates
-```powershell
-python skeleton-multi-llm-en.py --rates
-```
-
----
-
-## 6. Full Deliverable Report
-
-For the in-depth engineering analysis, complete error taxonomy, and root-cause breakdowns, consult:  
-[reports/td1.md](file:///c:/Users/louis/OneDrive/Desktop/Esilv/A4/Nextgen%20IA/nextgen-ai-dia3/reports/td1.md).
+The [model runner](../nextgen_ai/orchestrator.py) and [SQLite sandbox](../nextgen_ai/sandbox_sqlite.py) are shared with TD2.

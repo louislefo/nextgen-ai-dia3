@@ -10,7 +10,7 @@
 ## 1. Objectives & Scope
 
 TD 2 implements and evaluates:
-- A $k$-of-$n$ majority quorum mechanism within `skeleton-multi-llm-en.py`.
+- A [$k$-of-$n$ majority vote](../nextgen_ai/voting.py) exposed by `td2/skeleton-multi-llm-en.py`.
 - Analysis of consensus behaviors, disagreement handling, and identification of false consensus occurrences.
 - Development and empirical testing of a production routing rule based on difficulty, latency, and cost trade-offs.
 
@@ -20,7 +20,7 @@ TD 2 implements and evaluates:
 
 ### 2.1 Quorum Engine Architecture & Contract (`vote_k_sur_n`)
 
-The consensus voting engine `Orchestrateur.vote_k_sur_n(self, traces_question, k)` has been implemented in `skeleton-multi-llm-en.py` (and synchronized in `td2/skeleton-multi-llm-en.py`) adhering strictly to the operational contract specified in TD 2:
+The shared implementation exposes `Orchestrateur.vote_k_sur_n(self, traces_question, k)` through both kit entry points and follows the TD2 voting contract.
 
 1. **Strict Majority Constraint**: The threshold $k$ must represent an absolute strict majority of the total panel size $n = \text{len}(\text{traces\_question})$, defined by $\lfloor n / 2 \rfloor < k \le n$. Any configuration violating this (such as $k \le n//2$ or $k > n$) raises a `ValueError`. For $n=3$, $k$ must be $2$ or $3$; for $n=5$, $k$ must be $3, 4,$ or $5$.
 2. **Provider-Model Unicity**: Duplicate proposals sharing identical `(provider, model_requested)` pairs are rejected with a `ValueError`. Duplicate responses from the same architecture cannot fabricate additional consensus weight.
@@ -404,7 +404,7 @@ Prior to final submission, the entire deliverable suite was validated offline us
 - [x] **`trace_inventory`**: 104 rows, 100 cells, 20 questions, 5 models, all `nature = real`.
 - [x] **`reference_queries`**: All 20 SQL reference queries verified on SQLite, reproducing all values.
 - [x] **`pair_a_vote`**: Strict majority check, duplicate refusal, and all 40 quorum decisions match the independent oracle.
-- [x] **`skeleton_sync`**: `vote_k_sur_n` identical between `td1/skeleton-multi-llm-en.py` and `td2/skeleton-multi-llm-en.py`.
+- [x] **`skeleton_sync`** confirms that the TD1 and TD2 entry points expose the shared orchestrator.
 - [x] **`offline_replay`**: the recorded SQL of all 100 cells re-executed read-only; 96 values reproduced to the cent, the 4 non-executed cells still refused.
 - [x] **`quorum_2of3` / `quorum_3of5`**: 17/20 consensus each, 16 correct versus 17, the single wrong consensus on C09, abstentions C10/C17/C19 and C09/C10/C17.
 - [x] **`shared_wrong_values`**: the search over the 100 cells returns exactly C02, C09 and C10, so no shared wrong value was missed.
