@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TD 3 — Trustworthy Generative AI (DIA 3 · Group 2)</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --green: #22c55e;
+    --green-bg: rgba(34, 197, 94, 0.16);
+    --red: #ef4444;
+    --red-bg: rgba(239, 68, 68, 0.18);
+    --amber: #f59e0b;
+    --amber-bg: rgba(245, 158, 11, 0.18);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .deck {
+    flex: 1;
+    position: relative;
+    width: 100%;
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 24px 36px 16px;
+  }
+  .slide {
+    display: none;
+    flex-direction: column;
+    height: 100%;
+    gap: 14px;
+  }
+  .slide.active { display: flex; }
+  header.slide-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 8px;
+  }
+  header.slide-header h1 { font-size: 1.75rem; font-weight: 700; color: #fff; }
+  header.slide-header .meta { font-size: 0.85rem; color: var(--muted); }
+  .subtitle { font-size: 0.92rem; color: var(--muted); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+    background: var(--surface);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  th, td {
+    padding: 6px 8px;
+    border: 1px solid var(--border);
+    text-align: left;
+  }
+  th { background: #0b1220; color: var(--accent); font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.c { text-align: center; font-weight: 700; padding: 4px; font-size: 0.78rem; }
+  .r { background: var(--green-bg); color: var(--green); }
+  .w { background: var(--red-bg); color: var(--red); }
+  .na { background: var(--amber-bg); color: var(--amber); }
+  .highlight-row { background: rgba(56, 189, 248, 0.14); font-weight: 600; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 0.85rem;
+    line-height: 1.42;
+  }
+  .card h2 {
+    font-size: 0.95rem;
+    color: var(--accent);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .card.danger { border-color: var(--red); }
+  .card.danger h2 { color: var(--red); }
+  .card.success { border-color: var(--green); }
+  .card.success h2 { color: var(--green); }
+  .card.warn { border-color: var(--amber); }
+  .card.warn h2 { color: var(--amber); }
+  ul { padding-left: 18px; }
+  li { margin-bottom: 4px; }
+  code {
+    background: #0b1220;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.82em;
+    color: #e2e8f0;
+  }
+  .sources {
+    margin-top: auto;
+    font-size: 0.75rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 6px;
+  }
+  footer.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 36px;
+    background: #0b1220;
+    border-top: 1px solid var(--border);
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  footer.controls button {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  footer.controls button:hover { border-color: var(--accent); color: var(--accent); }
+</style>
+</head>
+<body>
+<main class="deck">
+
+  <!-- SLIDE 1 -->
+  <section class="slide active" id="slide-1">
+    <header class="slide-header">
+      <h1>Slide 1 — The Models Compared</h1>
+      <span class="meta">DIA 3 · Group 2 · 2026-12-11 · Batch of 20 questions</span>
+    </header>
+    <p class="subtitle">Six models on the same 20 SQL questions: 5 real runs from TD 1 (2026-10-21) + 1 day model replayed (run of 2026-09-25). <strong>R</strong> = right, <strong>W</strong> = wrong, <strong>–</strong> = no answer.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th class="c">01</th><th class="c">02</th><th class="c">03</th><th class="c">04</th><th class="c">05</th>
+          <th class="c">06</th><th class="c">07</th><th class="c">08</th><th class="c">09</th><th class="c">10</th>
+          <th class="c">11</th><th class="c">12</th><th class="c">13</th><th class="c">14</th><th class="c">15</th>
+          <th class="c">16</th><th class="c">17</th><th class="c">18</th><th class="c">19</th><th class="c">20</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>120b</strong></td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td></tr>
+        <tr><td><strong>20b</strong></td><td class="c r">R</td><td class="c w">W</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c w">W</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td></tr>
+        <tr><td><strong>North</strong></td><td class="c r">R</td><td class="c w">W</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c w">W</td><td class="c w">W</td><td class="c w">W</td><td class="c w">W</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c w">W</td><td class="c r">R</td><td class="c w">W</td><td class="c r">R</td></tr>
+        <tr><td><strong>Qwen</strong></td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c w">W</td><td class="c w">W</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c w">W</td><td class="c na">–</td><td class="c w">W</td><td class="c r">R</td><td class="c w">W</td><td class="c na">–</td></tr>
+        <tr><td><strong>Dots</strong></td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c na">–</td><td class="c w">W</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c w">W</td><td class="c w">W</td><td class="c na">–</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td></tr>
+        <tr><td><strong>Day model</strong></td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c r">R</td><td class="c w">W</td><td class="c w">W</td><td class="c r">R</td></tr>
+      </tbody>
+    </table>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Model</th><th class="num">Right</th><th class="num">Wrong</th><th class="num">No ans.</th>
+          <th>Questions not right</th><th>Dated price (USD / M tokens, in / out)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight-row"><td><code>openai/gpt-oss-120b</code></td><td class="num">20/20</td><td class="num">0</td><td class="num">0</td><td>none</td><td>0.33 / 0.71 · Groq Developer · 2026-12-02 (updated)</td></tr>
+        <tr><td><code>openai/gpt-oss-20b</code></td><td class="num">18/20</td><td class="num">2</td><td class="num">0</td><td>C02, C11</td><td>0.17 / 0.36 · Groq Developer · 2026-12-02 (updated)</td></tr>
+        <tr><td><code>inclusionai/ling-3.0-flash-sante:free</code> (replay)</td><td class="num">18/20</td><td class="num">2</td><td class="num">0</td><td>C18, C19</td><td>N/A: no endpoint serves this model</td></tr>
+        <tr><td><code>dots-studio/dots-3-note-preview:free</code></td><td class="num">15/20</td><td class="num">3</td><td class="num">2</td><td>W: C10, C15, C16 · –: C09, C17</td><td>N/A: no paid route of the exact same model</td></tr>
+        <tr><td><code>qwen/qwen3.8-27b</code></td><td class="num">13/20</td><td class="num">5</td><td class="num">2</td><td>W: C09, C10, C15, C17, C19 · –: C16, C20</td><td>0.80 / 4.00 · Groq Developer · 2026-12-02 (unchanged)</td></tr>
+        <tr><td><code>cohere/north-mini-code:free</code></td><td class="num">13/20</td><td class="num">7</td><td class="num">0</td><td>C02, C08, C09, C10, C11, C17, C19</td><td>N/A: no paid route of the exact same model</td></tr>
+      </tbody>
+    </table>
+
+    <div class="card">
+      <h2>Root Cause of Failures</h2>
+      <ul>
+        <li><strong>Customer age (F2):</strong> All 10 non-age questions are right for all 6 models (except 1 HTTP 429). Every wrong answer involves age arithmetic.</li>
+        <li><strong>Day model:</strong> 7/8 on reference-date age; wrong on C19 (exact birth date = 0) and C18 (order-date birthday only).</li>
+        <li><strong>No answer ≠ wrong:</strong> Qwen hit HTTP 429 (1,000 OTPM limit) on C16 & C20; Dots was truncated at 1,024 output tokens on C09 & C17 (SQL rejected).</li>
+      </ul>
+    </div>
+    <div class="sources">Sources: <code>td1/traces-td1.csv</code> · <code>td3/traces-day-model.csv</code> · <code>td3/day-prices.csv</code> · <code>td3/outcomes-by-question.csv</code></div>
+  </section>
+
+  <!-- SLIDE 2 -->
+  <section class="slide" id="slide-2">
+    <header class="slide-header">
+      <h1>Slide 2 — The Quorum &amp; The Wrong Consensus</h1>
+      <span class="meta">DIA 3 · Group 2 · 2026-12-11</span>
+    </header>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Quorum</th><th>Panel</th><th class="num">Right</th><th class="num">Wrong</th><th class="num">No ans.</th><th class="num">Calls</th><th>Cost of the calls</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>2-of-3 of TD 2</strong> (without day model)</td><td>120b, north-mini-code, qwen</td><td class="num">16 of 20</td><td class="num w">1 of 20</td><td class="num">3 of 20</td><td class="num">64</td><td>N/A · coverage 38/58 (known subtotal $0.0268)</td></tr>
+        <tr class="highlight-row"><td><strong>2-of-3 of the day</strong> (with day model)</td><td>120b, 20b, day model</td><td class="num r">20 of 20</td><td class="num">0 of 20</td><td class="num">0 of 20</td><td class="num">60</td><td>N/A · coverage 40/60 (known subtotal $0.0118)</td></tr>
+        <tr><td><strong>3-of-5</strong> (optional)</td><td>the five TD 1 models</td><td class="num">17 of 20</td><td class="num">0 of 20</td><td class="num">3 of 20</td><td class="num">104</td><td>N/A · coverage 58/98 (known subtotal $0.0309)</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid-2">
+      <div class="card danger">
+        <h2>The Wrong Consensus: Question C09</h2>
+        <ul>
+          <li>TD 2 2-of-3 quorum voted <strong>0</strong> (2 votes: <code>north-mini-code</code> + <code>qwen</code>) vs reference <strong>487,980 cents</strong> (only <code>120b</code> was right).</li>
+          <li>Threshold <code>k = 2</code> was reached → the vote did <strong>not</strong> abstain; it published a wrong figure.</li>
+          <li>Both models made broken age filters returning 0 rows, and SQL <code>COALESCE(SUM(...), 0)</code> turned both empty sets into <strong>0</strong>.</li>
+        </ul>
+      </div>
+      <div class="card warn">
+        <h2>Abstentions ≠ Detected Errors</h2>
+        <ul>
+          <li>C10, C17, C19 in TD 2 quorum: 3 distinct values (1 vote each) → safe abstention.</li>
+          <li>An abstention only signals disagreement, <strong>not</strong> an error: on C09, the error went through silently.</li>
+          <li><strong>With the day model (20/20):</strong> 16 questions with 3 votes, 4 questions with 2 votes (C02, C11 where 20b is wrong; C18, C19 where day model is wrong). Cost stays <code>N/A</code>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card success">
+      <h2>What Would Have Detected C09</h2>
+      <ul>
+        <li><strong>External deterministic check:</strong> exact local reference query, or a <strong>zero-value guard</strong> (recount any 0 revenue on an age query).</li>
+        <li><strong>Non-correlated panel:</strong> the day panel (120b, 20b, day model) gives 3/3 votes for <code>487,980</code>; the 3-of-5 quorum turns C09 into a safe abstention (2 vs 2, below <code>k = 3</code>).</li>
+      </ul>
+    </div>
+    <div class="sources">Sources: <code>td3/outcomes-by-question.csv</code> (lines 4, 5, 7) · <code>td3/configuration-comparison-en.csv</code> · <code>reports/td2.md</code> §3</div>
+  </section>
+
+  <!-- SLIDE 3 -->
+  <section class="slide" id="slide-3">
+    <header class="slide-header">
+      <h1>Slide 3 — The Recommended Configuration</h1>
+      <span class="meta">Use case: Revenue figure shown to a customer · Error = $200 · Abstention = $2</span>
+    </header>
+
+    <div class="card success">
+      <h2>Recommendation: <code>openai/gpt-oss-120b</code> alone + Deterministic Check before Display</h2>
+      Exact local reference query + zero-value guard before showing any figure to a customer; on mismatch → abstain and escalate to a human ($2). Lowest complete total cost: <strong>$0.0003876885 / question</strong>.
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Configuration</th><th class="num">API equiv. / q (USD)</th><th class="num">Real spend (USD)</th><th class="num">Wrong</th><th class="num">No ans.</th><th class="num">Total cost / q (USD)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight-row"><td><strong><code>gpt-oss-120b</code> alone (recommended)</strong></td><td class="num">0.0003876885</td><td class="num">N/A</td><td class="num">0 of 20</td><td class="num">0 of 20</td><td class="num"><strong>0.0003876885</strong></td></tr>
+        <tr><td>routing rule of TD 2</td><td class="num">0.0004414525</td><td class="num">N/A</td><td class="num">0 of 20</td><td class="num">0 of 20</td><td class="num">0.0004414525</td></tr>
+        <tr><td><code>gpt-oss-20b</code> alone</td><td class="num">0.000204733</td><td class="num">N/A</td><td class="num w">2 of 20</td><td class="num">0 of 20</td><td class="num w">20.000204733</td></tr>
+        <tr><td>2-of-3 quorum of the day</td><td class="num">N/A (cov. 40/60)</td><td class="num">N/A</td><td class="num">0 of 20</td><td class="num">0 of 20</td><td class="num">N/A</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid-3">
+      <div class="card">
+        <h2>Tipping Point</h2>
+        <ul>
+          <li><strong>vs 20b:</strong> break-even error cost = <strong>$0.001829555</strong> (<code>2/20 × E = 0.0001829555</code>). Our $200 error cost is far above.</li>
+          <li><strong>vs TD 2 routing:</strong> same errors (0/20); routing becomes cheaper only if Qwen output price drops below <strong>$1.2215/M</strong> (today: $4.00/M).</li>
+        </ul>
+      </div>
+      <div class="card warn">
+        <h2>95% Wilson Uncertainty</h2>
+        <ul>
+          <li>0 wrong / 20 → 95% Wilson CI: <strong>0% to 16.1%</strong>.</li>
+          <li>At upper bound (16.1%): <strong>$32.23/q</strong> if unchecked, or <strong>$0.32/q</strong> if the deterministic check catches every error and escalates ($2).</li>
+        </ul>
+      </div>
+      <div class="card danger">
+        <h2>Limits (Not Covered)</h2>
+        <ul>
+          <li>20 questions are neither independent nor real customer traffic.</li>
+          <li>Reference values exist only on this test bench; day model is replayed.</li>
+          <li>Real spend on Groq is <code>N/A</code> (no dated Free-plan proof); never added to API equiv.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sources">Sources: <code>td3/slide3-sources.md</code> · <code>td3/decision.md</code> · <code>td3/analysis.md</code> · Prices dated 2026-12-02 (Groq Developer)</div>
+  </section>
+
+</main>
+
+<footer class="controls">
+  <span>Use <strong>←</strong> / <strong>→</strong> or <strong>Space</strong> to navigate · <strong>F11</strong> for fullscreen</span>
+  <div>
+    <button id="prev">← Prev</button>
+    <span id="counter" style="margin: 0 12px; color: #f1f5f9; font-weight: 600;">1 / 3</span>
+    <button id="next">Next →</button>
+  </div>
+</footer>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const counter = document.getElementById('counter');
+  let idx = 0;
+  function show(n) {
+    idx = (n + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+    counter.textContent = `${idx + 1} / ${slides.length}`;
+  }
+  document.getElementById('prev').onclick = () => show(idx - 1);
+  document.getElementById('next').onclick = () => show(idx + 1);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') show(idx + 1);
+    if (e.key === 'ArrowLeft') show(idx - 1);
+  });
+</script>
+</body>
+</html>
