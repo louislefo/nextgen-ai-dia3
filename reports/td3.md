@@ -47,6 +47,9 @@ number to its evidence.
 | Romain Thepaut | Integrated the drafts, reproduced the baseline checks, documented the withdrawal decision and linked the slide figures to their source rows and calculations. |
 | Maxime Laurent | Pair A cross-review and named sign-off on Group B's decision (`td3/review-B.md`), independent recomputation of Lines 1, 2, 4 and 6 total costs per question. |
 | Louis Le Forestier | Pair A cross-review co-sign-off (`td3/review-B.md`), verified `td3/build_table.py --check` (baseline and `--withdrawn openai/gpt-oss-120b`), `td3/analysis.py`, `td2/qa/verify-td2.py` (16/16), and spot-checked 3 evidence links in [slide3-sources.md](../td3/slide3-sources.md). |
+| Jean Jaunet | Prepared the reproduction of Group B's decision with Romain. [Decision review](../td3/review-B.md). |
+| Alexandre Jullien Gaildraud | Recomputed the C11 call and the 120b aggregate with Valentin. [Cost review sign-off](../td3/review-A.md#sign-off). |
+| Valentin Gourmelon | Recomputed the C11 call and the 120b aggregate with Alexandre. [Cost review sign-off](../td3/review-A.md#sign-off). |
 
 The [cost review](../td3/review-A.md), [decision review](../td3/review-B.md)
 and [threshold review](../td3/review-C.md) record the recomputations and corrections.

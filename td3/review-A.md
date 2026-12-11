@@ -3,7 +3,6 @@
 Cost table draft by Baptiste Noailhac (`264e0e3`). Romain Thepaut prepared
 the reproduction on the integration branch. The [plan](PLAN.md#4-cross-review-1445-to-1515)
 assigns Alexandre Jullien Gaildraud and Valentin Gourmelon to this review.
-Their sign-off is pending.
 
 The [TD1 trace](../td1/traces-td1.csv#L52) for
 `groq:openai/gpt-oss-120b:C11`, attempt 1, records 632 input tokens and

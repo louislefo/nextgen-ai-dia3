@@ -45,6 +45,8 @@ from pathlib import Path
 from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parent.parent
+if __name__ == "__main__":
+    sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT))
 from nextgen_ai.voting import vote_k_sur_n  # noqa: E402
 from td2 import routing  # noqa: E402
@@ -403,8 +405,6 @@ def main() -> int:
     parser.add_argument("--check", action="store_true",
                         help="do not write: fail if the committed files differ from the computation")
     args = parser.parse_args()
-    if args.check:
-        sys.dont_write_bytecode = True
     prefix = "modified-case-" if args.withdrawn else ""
     table, call_lines, outcome_lines = build(args.withdrawn)
     targets = [(TD3 / f"{prefix}configuration-comparison-en.csv", TABLE_COLUMNS, table),

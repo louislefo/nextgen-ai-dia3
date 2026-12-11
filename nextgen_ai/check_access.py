@@ -72,8 +72,10 @@ def check_python() -> tuple[bool, str]:
     return False, f"python {text} -> {wanted} or later required"
 
 
-def check_database(db_path: Path) -> list[tuple[bool, str]]:
+def check_database(db_path: Path | None) -> list[tuple[bool, str]]:
     """Return one (ok, message) per local check. The first line is the database fingerprint."""
+    if db_path is None:
+        return [(False, "database -> file missing")]
     if not db_path.is_file():
         return [(False, f"database -> file missing: {db_path}")]
     manifest_path = db_path.parent / "manifest.json"
@@ -195,7 +197,8 @@ def main(workspace: Path) -> int:
     gates = {"groq": config["groq"], "openrouter": config["openrouter"]}
     models = config["modeles"]
 
-    local = [check_python()] + check_database(args.db or workspace / "data" / DATABASE_NAME)
+    db_path = (args.db or workspace / "data" / DATABASE_NAME).resolve()
+    local = [check_python()] + check_database(db_path)
     for ok, detail in local:
         print(f"[{'OK' if ok else 'KO'}] {detail}")
     local_failed = [detail for ok, detail in local if not ok]
