@@ -45,13 +45,14 @@ number to its evidence.
 |---|---|
 | Baptiste Noailhac | Drafted the cost table, decision and three slides, threshold and uncertainty analysis, and session plan. [PRs 30](https://github.com/louislefo/nextgen-ai-dia3/pull/30), [31](https://github.com/louislefo/nextgen-ai-dia3/pull/31), [32](https://github.com/louislefo/nextgen-ai-dia3/pull/32) and [33](https://github.com/louislefo/nextgen-ai-dia3/pull/33). |
 | Romain Thepaut | Integrated the drafts, reproduced the baseline checks, documented the withdrawal decision and linked the slide figures to their source rows and calculations. |
+| Maxime Laurent | Pair A cross-review and named sign-off on Group B's decision (`td3/review-B.md`), independent recomputation of Lines 1, 2, 4 and 6 total costs per question. |
 
 The [cost review](../td3/review-A.md), [decision review](../td3/review-B.md)
 and [threshold review](../td3/review-C.md) record the recomputations and corrections.
 The pre-review snapshot is `2e9661f` and the reviewed baseline is `4dc6752`.
 The [session plan](../td3/PLAN.md#1-team-allocation) names the members
 assigned to each pair. The review files distinguish those assignments
-from recorded contributions. Named sign-off by the pairs is pending.
+from recorded contributions.
 
 ## Limits and production checks
 
