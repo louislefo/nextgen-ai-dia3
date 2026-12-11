@@ -2,7 +2,8 @@
 
 Decision draft by Baptiste Noailhac (`27f46cc`). Romain Thepaut prepared
 the reproduction on the integration branch. The [plan](PLAN.md#4-cross-review-1445-to-1515)
-assigns Louis Le Forestier and Maxime Laurent to this review. Their
+assigns Louis Le Forestier and Maxime Laurent to this review. Louis Le Forestier
+verified and signed off on the figures below on 2026-12-11; Maxime Laurent's
 sign-off is pending.
 
 The 20b [TD1 traces](../td1/traces-td1.csv) have 12,814 input and 5,323

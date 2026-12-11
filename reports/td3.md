@@ -45,13 +45,14 @@ number to its evidence.
 |---|---|
 | Baptiste Noailhac | Drafted the cost table, decision and three slides, threshold and uncertainty analysis, and session plan. [PRs 30](https://github.com/louislefo/nextgen-ai-dia3/pull/30), [31](https://github.com/louislefo/nextgen-ai-dia3/pull/31), [32](https://github.com/louislefo/nextgen-ai-dia3/pull/32) and [33](https://github.com/louislefo/nextgen-ai-dia3/pull/33). |
 | Romain Thepaut | Integrated the drafts, reproduced the baseline checks, documented the withdrawal decision and linked the slide figures to their source rows and calculations. |
+| Louis Le Forestier | Verified and signed off on [Group B's decision review](../td3/review-B.md), re-ran `td3/build_table.py --check` (baseline and `--withdrawn openai/gpt-oss-120b`), `td3/analysis.py`, `td2/qa/verify-td2.py` (16/16), and spot-checked 3 evidence links in [slide3-sources.md](../td3/slide3-sources.md). |
 
 The [cost review](../td3/review-A.md), [decision review](../td3/review-B.md)
 and [threshold review](../td3/review-C.md) record the recomputations and corrections.
 The pre-review snapshot is `2e9661f` and the reviewed baseline is `4dc6752`.
 The [session plan](../td3/PLAN.md#1-team-allocation) names the members
 assigned to each pair. The review files distinguish those assignments
-from recorded contributions. Named sign-off by the pairs is pending.
+from recorded contributions. Sign-off by the remaining members is pending.
 
 ## Limits and production checks
 
