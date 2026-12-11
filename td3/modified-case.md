@@ -69,7 +69,7 @@ policy would need its own benchmark and a check for each deployed family.
 | 5 | 20 of the 60 attempts become refusals. Coverage drops from 40/60 to 20/40 and the known subtotal from 0.01184843 to 0.00409466 USD. The two remaining voters disagree on C02, C11, C18 and C19, giving four abstentions. |
 | 6 | Eight first-choice attempts become refusals on C02, C08, C09, C11, C15, C16, C17 and C19. The TD2 rule finds no eligible available route for those families and abstains. The other 12 calls still give correct answers. Coverage changes from 20/20 to 12/12 and the API cost falls from 0.00882905 to 0.0048984 USD for the batch. |
 | 7 | 20 refusals are added at the same 104 attempts. Coverage drops from 58/98 to 38/78 and the known subtotal from 0.03089083 to 0.02313706 USD. C02, C11, C15, C16 and C19 lose the third agreeing vote and become abstentions. |
-
+  
 The recommendation moves from 120b with a check to routing with a check.
 At the assumed costs, the withdrawal adds
 `0.80024492 − 0.0003876885 = 0.7998572315 USD` per question. The figure
