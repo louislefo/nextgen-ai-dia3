@@ -47,8 +47,9 @@ total cost per question = cost of the calls per question
 | 3 | day model alone | N/A | 2 of 20 | 0 of 20 | 20 | 0 | N/A (errors and abstentions: 20) |
 | 4 | 2-of-3 quorum of TD 2 | N/A | 1 of 20 | 3 of 20 | 10 | 0.3 | N/A (errors and abstentions: 10.3) |
 | 5 | 2-of-3 quorum of the day | N/A | 0 of 20 | 0 of 20 | 0 | 0 | N/A (errors and abstentions: 0) |
+| 7 | 3-of-5 quorum of the five TD 1 models | N/A | 0 of 20 | 3 of 20 | 0 | 0.3 | N/A (errors and abstentions: 0.3) |
 
-The three totals of lines 1, 2 and 6 are complete. Lines 3, 4 and 5 have a cost of calls of N/A (one model of the line has no dated price for the exact same model): their total is N/A, and only the part of the errors and of the abstentions is written. The known subtotal of line 5 (0.01184843 USD for the 40 costed calls out of 60) is not its cost and is not divided by 20.
+The three totals of lines 1, 2 and 6 are complete. Lines 3, 4, 5 and 7 each include a model without a dated price for that exact model, so their totals are N/A. For example, the known subtotal of line 5 covers 40 of 60 calls and is 0.01184843 USD for the batch.
 
 ## 4. The recommendation
 
@@ -56,7 +57,7 @@ The three totals of lines 1, 2 and 6 are complete. Lines 3, 4 and 5 have a cost 
 
 - It is the configuration that our figures designate: the lowest complete total, 0.0003876885 USD per question, against 0.0004414525 for the routing rule and 20.000204733 for `gpt-oss-20b` alone.
 - **Its check.** A figure shown to a customer does not leave on the word of one model. Before display, the answer is compared with a deterministic reference query run locally (no model call, no token), with the zero-value guard on the questions with an age. On a mismatch the system abstains and a person answers, at 2 USD. This is the check that our routing rule of TD 2 names for the customer use on the age families (`reports/td2.md`, section 4.2); on the period and product-list families that rule names a 2-of-3 quorum, and we replace it here by the same deterministic check, which adds no call. The check does not change the 20 outcomes of line 2 on this batch: the 20 values equal the reference.
-- **The fallback.** When `gpt-oss-120b` is unavailable, no other single model is accepted for a customer figure: `gpt-oss-20b` is wrong on 2 of 20 and the day model on 2 of 20. The fallback is the quorum of line 5 with the same deterministic check: with `gpt-oss-120b` out, it answers only when `gpt-oss-20b` and the day model return the same value. Otherwise the system abstains and a person answers, at 2 USD.
+- **The fallback.** If `gpt-oss-120b` is unavailable, use the [TD 2 routing rule with the same check](modified-case.md#new-decision-for-a-customer-facing-revenue-figure). In the withdrawal scenario, routing returns 12 correct answers out of 20 and abstains eight times, for an estimated 0.80024492 USD per question. Send the question to a person if routing abstains or the check fails. The day quorum answers 16 correctly in this scenario, with an unknown total cost and replayed responses from a model with no available endpoint.
 - **Why not the routing rule (line 6).** Same outcomes, 20 of 20, and 0.000053764 USD more per question: it sends C03, C12, C13 and C14 to `qwen/qwen3.8-27b`, priced 0.80 / 4.00 USD per million. Our rule of TD 2 ordered the models by size when every route was free. It did not read a price.
 - **Why not the quorum of the day (line 5).** Same outcomes, 20 of 20, three calls per question instead of one, and a cost that cannot be written: the day model has no paid route. We do not recommend a configuration whose cost is N/A.
 - **Why not line 4.** The quorum of TD 2 shows a wrong figure on 1 of 20 (C09) and gives no answer on 3 of 20: 10.3 USD per question before its calls.

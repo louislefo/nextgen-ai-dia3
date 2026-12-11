@@ -2,7 +2,7 @@
 
 **Sub-group**: DIA 3 - Group 2
 **Session Date**: 2026-12-11, 13:30 to 18:00
-**Pack Version**: `2026-12-10-students-6`
+**Pack Version**: `2026-12-11-students-7`
 **Assignment**: <https://storage.googleapis.com/docs.g.quanticfactory.io/ESILV/next-generation-ai/latest/students/kit-td1/enonce-td3-en.html>
 **Files of the day**: <https://storage.googleapis.com/docs.g.quanticfactory.io/ESILV/next-generation-ai/latest/students/td3-day/index.html>
 

@@ -3,7 +3,8 @@
 **Institution**: ESILV - Major Data & Artificial Intelligence (Year 4 / S7)  
 **Course**: Next-Generation AI - Trustworthy Generative AI (Didier Parisot)  
 **Academic Year**: 2026 - 2027  
-**Official Portal**: [https://louislefo.github.io/nextgen-ai-dia3/](https://louislefo.github.io/nextgen-ai-dia3/)  
+**Project portal**: [DIA 3 Group 2 results](https://louislefo.github.io/nextgen-ai-dia3/)
+**Course hand-in**: [Official requirements and deadlines](https://storage.googleapis.com/docs.g.quanticfactory.io/ESILV/next-generation-ai/latest/students/submission-en.html)
 
 ---
 
@@ -28,93 +29,42 @@ The module is structured around three sequential laboratory sessions combining e
 | Session | Date | Theme & Core Focus | Deliverables & Artifacts | Status |
 |---|---|---|---|---|
 | **TD 1** | **2026-10-21** | **Compare**: Multi-model evaluation across 5 free heterogeneous LLMs against a deterministic relational SQL benchmark. | [td1/README.md](td1/README.md)<br>[reports/td1.md](reports/td1.md) | **Completed** |
-| **TD 2** | **2026-11-18** | **Vote & Route**: $k$-of-$n$ majority voting quorum, false consensus SQL diagnostics, dynamic model routing rules. | [td2/README.md](td2/README.md)<br>[td2/PLAN.md](td2/PLAN.md)<br>[reports/td2.md](reports/td2.md) | **Active** |
-| **TD 3** | **2026-12-11** | **Quantify & Decide**: Configuration costing, customer use case, three-slide pitch and withdrawal scenario. | [td3/README.md](td3/README.md)<br>[reports/td3.md](reports/td3.md) | **Pack `2026-12-10-students-6`** |
+| **TD 2** | **2026-11-18** | **Vote & Route**: $k$-of-$n$ majority voting quorum, false consensus SQL diagnostics, dynamic model routing rules. | [td2/README.md](td2/README.md)<br>[td2/PLAN.md](td2/PLAN.md)<br>[reports/td2.md](reports/td2.md) | **Completed** |
+| **TD 3** | **2026-12-11** | **Quantify & Decide**: Configuration costing, customer use case, three-slide pitch and withdrawal scenario. | [td3/README.md](td3/README.md)<br>[reports/td3.md](reports/td3.md) | **Pack `2026-12-11-students-7`** |
 
 ---
 
-## 3. Repository Architecture
+## 3. Repository architecture
 
-```text
-nextgen-ai-dia3/
-├── .github/
-│   └── workflows/
-│       └── deploy-pages.yml            # Automated CI/CD deploying website to GitHub Pages
-├── .gitignore                          # Excludes secrets (.env), virtual environments, and caches
-├── .gitattributes                     # Enforces LF endings across platforms for dataset hashing
-├── README.md                           # Executive course overview, team roster & roadmap (this file)
-├── reports/                            # Official session markdown reports for Moodle submission
-│   ├── td1.md                          # TD 1 report: model comparison, failure taxonomy & evidence
-│   ├── td2.md                          # TD 2 report: quorum implementation & false consensus proof
-│   └── td3.md                          # TD 3 report: costing synthesis & architectural decision
-├── td1/                                # TD 1: Baseline evaluation workspace
-│   ├── README.md                       # TD 1 comprehensive guide, operator allocation & reproduction
-│   ├── data/                           # Verified SQLite database (boutique.sqlite) and CSV tables
-│   ├── check_access.py                 # Provider and access validation script
-│   ├── compute_references.py           # Automated reference SQL calculation script
-│   ├── crosscheck-td1.py               # Deterministic reference validator
-│   ├── sandbox_sqlite.py               # Read-only SQLite execution sandbox
-│   ├── skeleton-multi-llm-en.py        # Core multi-model orchestration client
-│   ├── verify-data.py                  # Cryptographic SHA-256 integrity verification
-│   ├── reference-td1.csv               # 20 ground-truth SQL queries and revenue values
-│   ├── traces-td1.csv                  # Master log of all 104 inference attempts
-│   ├── traces-td1.jsonl                # Raw JSONL execution traces with fingerprints
-│   ├── model-question-comparison-en.csv# 100-cell evaluation matrix and error taxonomy
-│   └── five-model-summary-en.csv       # Model family accuracy & token price index
-├── td2/                                # TD 2: Quorum consensus and dynamic routing workspace
-│   ├── README.md                       # TD 2 comprehensive guide, pair breakdown & instructions
-│   ├── PLAN.md                         # Detailed action plan, pair assignments, and schedule
-│   ├── skeleton-multi-llm-en.py        # Orchestration client containing vote_k_sur_n
-│   ├── atelier-vote.py                 # Quorum voting test and benchmark harness
-│   ├── atelier-routage.py              # Dynamic model routing and resource simulator
-│   ├── pair-b/                         # Step 2: false consensus diagnosis & delta SQL evidence
-│   ├── pair-c/                         # Step 3: routing rule per family & simulator before/after
-│   ├── qa/verify-td2.py                # Offline verification harness: 16 checks, exit 1 on failure
-│   ├── data/                           # Local copy of the verified SQLite database
-│   ├── reference-td1.csv               # Ground-truth reference values in cents
-│   └── traces-td1.csv                  # TD 1 master inference trace log
-├── td3/                                # TD 3: Costing and business decision workspace
-│   ├── README.md                       # Where each file is, rebuild commands, one call computed by hand
-│   ├── PLAN.md                         # Session plan, pair allocation and review assignments
-│   ├── day-prices.csv                  # Data of the day: dated prices of the paid routes
-│   ├── traces-day-model.csv / .jsonl   # Data of the day: 20 replayed trace lines of the day model
-│   ├── build_table.py                  # Computes the configuration tables (baseline and --withdrawn)
-│   ├── configuration-comparison-en.csv # Configuration table: one line per configuration
-│   ├── cost-calculation-en.csv         # One line per call: tokens, dated price, cost, trace cell
-│   ├── outcomes-by-question.csv        # Right / wrong / no answer per configuration and question
-│   ├── decision.md                     # Use case, total cost per question, recommendation
-│   ├── analysis.md, analysis.py        # Tipping point, 95 % interval, limits
-│   ├── slides/slides.md                # The three slides
-│   ├── review-A.md, review-B.md, review-C.md  # Cross-reviews
-│   ├── modified-case.md, modified-case-*.csv  # Withdrawal scenario of the day
-│   └── slide3-sources.md               # Each figure of slide 3 linked to its evidence
-├── reviews/                            # Peer cross-check logs & quality audits
-│   ├── README.md                       # Cross-check directory index and methodology
-│   ├── crosscheck-01.md ... 03.md      # TD 1 SQL reference cross-checks (6 reviews)
-│   ├── crosscheck-04.md                # TD 1 multi-model trace & pacing audits (2 reviews)
-│   ├── crosscheck-05.md                # TD 2 voting quorum engine audits (2 reviews)
-│   ├── crosscheck-06.md                # TD 2 false consensus & routing audits (2 reviews)
-│   └── crosscheck-07.md                # TD 2 automated verification pass (16 scripted checks)
-├── website/                            # GitHub Pages live interactive portal
-│   ├── css/style.css                   # Custom responsive stylesheet
-│   ├── index.html                      # Executive project dashboard & team presentation
-│   ├── td1.html                        # TD 1 benchmark visualization & error taxonomy
-│   ├── td2.html                        # TD 2 voting quorum & routing rule analysis
-│   └── td3.html                        # TD 3 costing & live decision framework
-└── templates/                          # Templates for worksheets and submissions
-    ├── configuration-comparison-en.csv # Architecture comparison matrix template
-    ├── cost-calculation-en.csv         # Token and cash accounting worksheet template
-    ├── contributions-en.csv            # Member contribution log template
-    ├── voting-tests-en.csv             # Consensus test cases template
-    └── routing-rule-en.md              # Routing rule specification template
+| Location | Responsibility |
+|---|---|
+| [`nextgen_ai/`](nextgen_ai/) | Shared model runner, access checks, read-only SQL execution, and quorum vote |
+| [`td1/`](td1/) | Benchmark inputs, reference SQL, prompts, and recorded attempts |
+| [`td2/`](td2/) | Voting workshop, [routing policy](td2/routing.py), simulator outputs, and regression checks |
+| [`td3/`](td3/) | Cost and outcome tables, withdrawal scenario, decision, analysis, and slides |
+| [`reports/`](reports/) | Session reports linked to the evidence for each TD |
+| [`website/`](website/) | GitHub Pages summary |
+
+The TD1 and TD2 scripts keep the filenames from the course kit. They run the shared implementation with their own workspace's data and configuration. TD2 and TD3 use the same quorum vote and routing rule.
+
+From the repository root, reproduce the checks with Python 3.10 or later.
+
+```sh
+python3 td1/verify-data.py
+python3 td2/qa/verify-td2.py
+python3 td3/build_table.py --check
+python3 td3/build_table.py --withdrawn openai/gpt-oss-120b --check
+python3 td3/analysis.py
 ```
+
+The course asks for the public repository URL, the full commit hash, and a link to the report at that commit in the same Moodle entry. Keep the entries for all three TDs. [Moodle hand-in](https://learning.devinci.fr/mod/assign/view.php?id=334283).
 
 ---
 
 ## 4. Environment & Prerequisites
 
 - **Python**: `>= 3.10` (tested on Python 3.11.9, SQLite 3.45.1)
-- **Dependencies**: Python standard library + `requests`
+- **Dependencies**: Python standard library for offline checks. The provider access probe also uses `requests`.
 - **Database Fingerprint (`boutique.sqlite`)**:
   `0077e235adc2ca647b484e3083c98a6d7cae3ef3655ce366a299caf13398fec2` (seed `20260925`)
 

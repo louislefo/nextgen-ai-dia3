@@ -5,6 +5,8 @@ report links results to raw traces, reference values and reproducible calculatio
 
 ## Run and verify
 
+- Use Python 3.10 or later. Run the commands from the repository root.
+- `python3 -B td1/verify-data.py` verifies the benchmark data.
 - From the repository root, `python3 td3/build_table.py --check` verifies the baseline CSVs.
 - `python3 td3/build_table.py --withdrawn openai/gpt-oss-120b --check` verifies the scenario CSVs.
 - `python3 td3/analysis.py` reproduces the thresholds and uncertainty estimates.
@@ -12,6 +14,8 @@ report links results to raw traces, reference values and reproducible calculatio
 
 ## Conventions
 
+- The TD1 and TD2 kit scripts are entry points for the shared `nextgen_ai` package.
+  Keep the TD2 routing rule in `td2/routing.py`. TD3 imports the same rule and vote.
 - Keep all attempts in the traces. Pick the last attempt per model and question for scoring.
 - Distinguish recorded calls, replays and simulated refusals in results. Date prices and
   preserve both the API equivalent and actual spend. Use N/A for an unknown price.

@@ -5,7 +5,7 @@
 **Course**: Next-Generation AI - Trustworthy Generative AI (Didier Parisot)  
 **Session Date**: 2026-11-18  
 **Pack Version**: `2026-11-18-students-5`  
-**Official Assignment**: `students/kit-td1/enonce-td2-en.html`  
+**Official Assignment**: [TD2 assignment](https://storage.googleapis.com/docs.g.quanticfactory.io/ESILV/next-generation-ai/latest/students/kit-td1/enonce-td2-en.html)
 
 ---
 
@@ -47,12 +47,12 @@ The session is organized into three parallel operational tracks, followed by an 
 ### Pair A: Step 1 - Quorum Voting Engine
 * **Engineers**: **Louis Le Forestier**, **Maxime Laurent**
 * **Core Tasks**:
-  1. Implement `Orchestrateur.vote_k_sur_n(self, traces_question, k)` in `skeleton-multi-llm-en.py`:
+  1. [`vote_k_sur_n`](../nextgen_ai/voting.py) implements the quorum contract exposed by `Orchestrateur.vote_k_sur_n` in `skeleton-multi-llm-en.py`.
      - Enforce strict majority constraint: `len(traces_question) // 2 < k <= len(traces_question)` (raise `ValueError` otherwise).
      - Refuse duplicate proposals from identical `(provider, model_requested)` pairs with `ValueError`.
      - Count executed proposals with integer values; unexecuted proposals or errors remain in total $n$ but cast no vote.
      - Return `{"consensus": True, "value": v, "votes": count, "models": [...]}` if a value reaches $k$, otherwise `{"consensus": False, "value": None, "votes": max_votes, "models": []}`.
-  2. Validate with synthetic test cases: `python atelier-vote.py`.
+  2. Validate with synthetic test cases: `python3 td2/atelier-vote.py`.
   3. Build the 20-question comparison matrix comparing the fixed 2-of-3 panel (`gpt-oss-120b`, `north-mini-code:free`, `qwen3.8-27b` with $k=2$) against the 3-of-5 quorum across all TD 1 models.
 
 ### Group B: Step 2 - False Consensus Investigation & SQL Delta
@@ -68,7 +68,7 @@ The session is organized into three parallel operational tracks, followed by an 
 * **Core Tasks**:
   1. Calculate empirical TD 1 accuracy rates per question family ($F1$ period, $F2$ age at date, $F2b$ age at order, $F3$ product).
   2. Author 1-page routing policy: dispatch lowest-cost capable model, enforce risk-tiered checking (none only for internal dashboards with 100% TD 1 accuracy, quorum/verification for customer-facing and payouts), and define failover/abstention rules.
-  3. Adapt `RESOURCES` and `choose` in `atelier-routage.py` with portfolio pricing and TD 1 justification strings.
+  3. Configure the routes and their eligibility in [`routing.py`](routing.py), with portfolio pricing and TD1 evidence.
   4. Analyze queue priority: explain why available subscription allocation is prioritized before deferring for a free quota refill, and define the conditions where this priority should reverse.
 
 ---
@@ -84,9 +84,10 @@ td2/
 │   ├── product.csv                     # Raw product catalog table dump
 │   └── manifest.json                   # SHA-256 integrity checksums
 ├── PLAN.md                             # Detailed operational plan, task checklist, and schedule
-├── skeleton-multi-llm-en.py            # Core orchestration client containing vote_k_sur_n
+├── skeleton-multi-llm-en.py            # Entry point for the shared orchestrator
 ├── atelier-vote.py                     # Quorum voting test and benchmark harness
-├── atelier-routage.py                  # Dynamic model routing and resource simulator
+├── atelier-routage.py                  # Routing simulator entry point
+├── routing.py                          # Routing policy and scenarios shared with TD3
 ├── check_access.py                     # Gateway connectivity validator
 ├── modeles-autorises.json              # Authorized model configurations
 ├── questions-td1.json                  # 20 reference question specifications
@@ -98,33 +99,36 @@ td2/
 
 ---
 
-## 4. Reproduction Commands
+## 4. Reproduction commands
+
+Run these from the repository root. The [routing policy](routing.py) also runs in TD3.
 
 ### 1. Execute Voting Harness on Synthetic Test Cases
 ```powershell
-python atelier-vote.py
+python3 td2/atelier-vote.py
 ```
 *Expected*: Exercises unanimous consensus, split decision, tie/abstention, and error handling without network access.
 
 ### 2. Execute Voting Harness on Real Traces for a Specific Question
 ```powershell
-python atelier-vote.py --traces traces-td1.csv --case C02
+python3 td2/atelier-vote.py --traces td2/traces-td1.csv --case C02
 ```
 
 ### 3. Run Dynamic Routing Simulator Across Scenarios
 ```powershell
-python atelier-routage.py
+python3 td2/atelier-routage.py
 ```
 
 ### 4. Run Routing Simulator for a Single Scenario
 ```powershell
-python atelier-routage.py --scenario deferrable
+python3 td2/atelier-routage.py --scenario deferrable
 ```
 
 ---
 
-## 5. Deliverables & Documentation Links
+## 5. Deliverables
 
-- **Operational Action Plan**: [td2/PLAN.md](file:///c:/Users/louis/OneDrive/Desktop/Esilv/A4/Nextgen%20IA/nextgen-ai-dia3/td2/PLAN.md)
-- **Session Report**: [reports/td2.md](file:///c:/Users/louis/OneDrive/Desktop/Esilv/A4/Nextgen%20IA/nextgen-ai-dia3/reports/td2.md)
-- **Course Assignment Reference**: [enonce-td2-en.html](file:///c:/Users/louis/OneDrive/Desktop/Esilv/A4/Nextgen%20IA/course-materials/documentation/resource-index-en.html)
+- [Session plan](PLAN.md) and [TD2 report](../reports/td2.md).
+- [Voting tests](pair-a/voting-tests-en.csv) and the [twenty decisions in the report](../reports/td2.md#23-twenty-question-benchmark-matrix-2-of-3-vs-3-of-5-quorum).
+- [Wrong-consensus SQL and diagnostic queries](pair-b/step2-wrong-consensus.sql).
+- [Written routing rule](../reports/td2.md#42-the-rule-one-page) and simulator outputs [before](pair-c/simulator-before.jsonl) and [after](pair-c/simulator-after.jsonl).

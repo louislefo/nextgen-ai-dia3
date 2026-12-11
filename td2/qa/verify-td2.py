@@ -10,19 +10,21 @@ read-only through sandbox_sqlite. Exit code 1 if any check fails.
 from __future__ import annotations
 
 import argparse
-import ast
 import collections
 import csv
 import hashlib
-import importlib.util
 import json
 import re
+import runpy
 import subprocess
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 TD2 = HERE.parent
+sys.path.insert(0, str(TD2.parent))
+from nextgen_ai import sandbox_sqlite  # noqa: E402
+from nextgen_ai.orchestrator import Orchestrateur, TableTraces  # noqa: E402
 
 DB = TD2 / "data" / "boutique.sqlite"
 MANIFEST = TD2 / "data" / "manifest.json"
@@ -91,14 +93,6 @@ EXPECTED_SQL_EVIDENCE = [
     ("delta C10", 28, 439570),
 ]
 
-
-
-def load_sandbox():
-    spec = importlib.util.spec_from_file_location("sandbox_sqlite", TD2 / "sandbox_sqlite.py")
-    module = importlib.util.module_from_spec(spec)
-    sys.modules[spec.name] = module
-    spec.loader.exec_module(module)
-    return module
 
 
 def load_traces():
@@ -311,10 +305,7 @@ def check_quorum_matrix(report, matrix):
 
 def check_pair_a_vote(report, cells, matrix):
     """Pair A's vote_k_sur_n must satisfy the contract and agree with the oracle."""
-    spec = importlib.util.spec_from_file_location("student_skeleton", SKELETON)
-    module = importlib.util.module_from_spec(spec)
-    sys.modules[spec.name] = module
-    spec.loader.exec_module(module)
+    orchestrator = Orchestrateur([], DB, "", {}, TableTraces())
 
     class Proposal:
         def __init__(self, provider, model, value, executed):
@@ -324,7 +315,7 @@ def check_pair_a_vote(report, cells, matrix):
             self.verdict = "executed" if executed else "error"
 
     def call(proposals, k):
-        return module.Orchestrateur.vote_k_sur_n(None, [Proposal(*p) for p in proposals], k)
+        return orchestrator.vote_k_sur_n([Proposal(*p) for p in proposals], k)
 
     sample = proposals_for(cells, PANEL_3, "C01")
     try:
@@ -385,7 +376,8 @@ def parse_report_rates(path):
             continue
         scores = [re.search(r"(\d+)/(\d+)", cell) for cell in cells[2:2 + len(models)]]
         if all(scores):
-            rates[family.group(1)] = {model: score.group(0) for model, score in zip(models, scores)}
+            rates[family.group(1)] = {model: score.group(0) for model, score in zip(models, scores)
+                                      if score is not None}
     return rates
 
 
@@ -438,27 +430,16 @@ def check_pair_c_simulator(report):
 
 
 def check_skeleton_sync(report):
-    """The vote lives in two skeletons but only the td2 copy is exercised by atelier-vote.py."""
-    def vote_source(path):
-        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
-            if isinstance(node, ast.FunctionDef) and node.name == "vote_k_sur_n":
-                return ast.unparse(node)
-        return None
-
+    """Both kit entry points expose the shared orchestrator."""
     try:
-        in_td2, in_td1 = vote_source(SKELETON), vote_source(SKELETON_TD1)
-    except (OSError, SyntaxError) as error:
+        mismatches = [path for path in (SKELETON_TD1, SKELETON)
+                      if runpy.run_path(str(path)).get("Orchestrateur") is not Orchestrateur]
+    except (ImportError, OSError, SyntaxError) as error:
         report.add("skeleton_sync", False, f"{type(error).__name__}: {error}")
         return
-    if in_td2 is None or in_td1 is None:
-        missing = [str(path) for path, source in ((SKELETON, in_td2), (SKELETON_TD1, in_td1))
-                   if source is None]
-        report.add("skeleton_sync", False, f"vote_k_sur_n not found in {missing}")
-        return
-    report.add("skeleton_sync", in_td2 == in_td1,
-               "the td1 and td2 copies of vote_k_sur_n are the same code" if in_td2 == in_td1
-               else "the td1 and td2 copies of vote_k_sur_n have diverged; "
-                    "atelier-vote.py only exercises the td2 one")
+    report.add("skeleton_sync", not mismatches,
+               "both skeletons expose the shared orchestrator" if not mismatches
+               else f"does not expose the shared orchestrator: {mismatches}")
 
 
 # A review log asserting a reference: "- C01: `792800` cents (7,928.00 EUR)".
@@ -559,24 +540,23 @@ def main():
     parser.add_argument("--matrix", action="store_true", help="print the 20-question quorum matrix")
     args = parser.parse_args()
 
-    sandbox = load_sandbox()
     rows = load_traces()
     cells = last_attempts(rows)
     report = Report()
 
     check_db_fingerprint(report)
     check_trace_inventory(report, rows, cells)
-    check_reference_queries(report, sandbox)
+    check_reference_queries(report, sandbox_sqlite)
     check_reference_consistency(report, rows, cells)
     check_model_accuracy(report, cells)
-    check_offline_replay(report, sandbox, cells)
+    check_offline_replay(report, sandbox_sqlite, cells)
     check_shared_wrong_values(report, cells)
     matrix = quorum_matrix(cells)
     check_quorum_matrix(report, matrix)
     check_pair_a_vote(report, cells, matrix)
     check_skeleton_sync(report)
     check_review_claims(report)
-    check_sql_evidence(report, sandbox)
+    check_sql_evidence(report, sandbox_sqlite)
     check_sql_verbatim(report, cells)
     check_pair_c_rates(report, cells)
     check_pair_c_simulator(report)
