@@ -1,11 +1,17 @@
-# Cross-review A of B's quorum decision
+# Cross-review of A's call cost
 
-Reviewer names pending confirmation from pair A.
+Cost table draft by Baptiste Noailhac (`264e0e3`). Romain Thepaut prepared
+the reproduction on the integration branch. The [plan](PLAN.md#4-cross-review-1445-to-1515)
+assigns Alexandre Jullien Gaildraud and Valentin Gourmelon to this review.
+Their sign-off is pending.
 
-The check used the last attempts for C09 in [the TD1 traces](../td1/traces-td1.csv)
-and the independent value in [the reference table](../td1/reference-td1.csv).
-The TD2 panel has votes 487980, 0 and 0. With k = 2, its result is 0, against
-the reference of 487980. The day model, 20b and 120b each return 487980, so
-the day panel reaches 3 votes for the correct value. Both rows agree with
-[the per-question export](outcomes-by-question.csv) and [the decision](decision.md).
-The figures stand as written.
+The [TD1 trace](../td1/traces-td1.csv#L52) for
+`groq:openai/gpt-oss-120b:C11`, attempt 1, records 632 input tokens and
+419 output tokens. The [price row](day-prices.csv#L2) gives 0.33 and 0.71 USD
+per million tokens on 2026-12-02. The cost is
+`(632 × 0.33 + 419 × 0.71) / 1,000,000 = 0.00050605 USD`. This matches the
+C11 call on line 2 of [the call ledger](cost-calculation-en.csv). Summing
+all 20 calls gives 12,814 input and 4,965 output tokens, for 0.00775377 USD
+in total and 0.0003876885 USD per question. Real spend remains N/A because
+the Groq traces have an empty `cost_native` field and spend evidence is
+unavailable. The figures stand as written.
