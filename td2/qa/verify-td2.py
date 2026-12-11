@@ -24,8 +24,7 @@ HERE = Path(__file__).resolve().parent
 TD2 = HERE.parent
 sys.path.insert(0, str(TD2.parent))
 from nextgen_ai import sandbox_sqlite  # noqa: E402
-from nextgen_ai.orchestrator import Orchestrateur  # noqa: E402
-from nextgen_ai.voting import vote_k_sur_n  # noqa: E402
+from nextgen_ai.orchestrator import Orchestrateur, TableTraces  # noqa: E402
 
 DB = TD2 / "data" / "boutique.sqlite"
 MANIFEST = TD2 / "data" / "manifest.json"
@@ -306,6 +305,8 @@ def check_quorum_matrix(report, matrix):
 
 def check_pair_a_vote(report, cells, matrix):
     """Pair A's vote_k_sur_n must satisfy the contract and agree with the oracle."""
+    orchestrator = Orchestrateur([], DB, "", {}, TableTraces())
+
     class Proposal:
         def __init__(self, provider, model, value, executed):
             self.provider = provider
@@ -314,7 +315,7 @@ def check_pair_a_vote(report, cells, matrix):
             self.verdict = "executed" if executed else "error"
 
     def call(proposals, k):
-        return vote_k_sur_n([Proposal(*p) for p in proposals], k)
+        return orchestrator.vote_k_sur_n([Proposal(*p) for p in proposals], k)
 
     sample = proposals_for(cells, PANEL_3, "C01")
     try:
@@ -430,8 +431,12 @@ def check_pair_c_simulator(report):
 
 def check_skeleton_sync(report):
     """Both kit entry points expose the shared orchestrator."""
-    mismatches = [path for path in (SKELETON_TD1, SKELETON)
-                  if runpy.run_path(str(path)).get("Orchestrateur") is not Orchestrateur]
+    try:
+        mismatches = [path for path in (SKELETON_TD1, SKELETON)
+                      if runpy.run_path(str(path)).get("Orchestrateur") is not Orchestrateur]
+    except (ImportError, OSError, SyntaxError) as error:
+        report.add("skeleton_sync", False, f"{type(error).__name__}: {error}")
+        return
     report.add("skeleton_sync", not mismatches,
                "both skeletons expose the shared orchestrator" if not mismatches
                else f"does not expose the shared orchestrator: {mismatches}")

@@ -215,7 +215,7 @@ class Bench:
         """Every call sent to the model for the question, in trace order."""
         if self.withdrawn and key[1] == self.withdrawn:
             return [refused_call(key, case)]
-        return self.traces_by_cell.get((key, case), [])
+        return self.traces_by_cell.get((key, case), []).copy()
 
     def last(self, key, case):
         """Last attempt of the cell: it settles the verdict (same rule as TD 2)."""
