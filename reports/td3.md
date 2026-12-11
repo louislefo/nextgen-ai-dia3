@@ -46,6 +46,7 @@ number to its evidence.
 | Baptiste Noailhac | Drafted the cost table, decision and three slides, threshold and uncertainty analysis, and session plan. [PRs 30](https://github.com/louislefo/nextgen-ai-dia3/pull/30), [31](https://github.com/louislefo/nextgen-ai-dia3/pull/31), [32](https://github.com/louislefo/nextgen-ai-dia3/pull/32) and [33](https://github.com/louislefo/nextgen-ai-dia3/pull/33). |
 | Romain Thepaut | Integrated the drafts, reproduced the baseline checks, documented the withdrawal decision and linked the slide figures to their source rows and calculations. |
 | Maxime Laurent | Pair A cross-review and named sign-off on Group B's decision (`td3/review-B.md`), independent recomputation of Lines 1, 2, 4 and 6 total costs per question. |
+| Louis Le Forestier | Pair A cross-review co-sign-off (`td3/review-B.md`), verified `td3/build_table.py --check` (baseline and `--withdrawn openai/gpt-oss-120b`), `td3/analysis.py`, `td2/qa/verify-td2.py` (16/16), and spot-checked 3 evidence links in [slide3-sources.md](../td3/slide3-sources.md). |
 
 The [cost review](../td3/review-A.md), [decision review](../td3/review-B.md)
 and [threshold review](../td3/review-C.md) record the recomputations and corrections.

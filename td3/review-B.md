@@ -17,9 +17,9 @@ and 0. The output is 0 at k = 2 and the reference is 487980. The day
 panel agrees three times on 487980. Both results match the
 [per-question export](outcomes-by-question.csv). The figures stand as written.
 
-## Pair A Sign-Off (Maxime Laurent)
+## Pair A Sign-Off (Maxime Laurent, Louis Le Forestier)
 
-- **Reviewed & signed off by**: Maxime Laurent (Pair A), 2026-12-11
-- **Independent recomputation**: Verified Line 1 (`20.000204733 USD/q`), Line 2 (`0.0003876885 USD/q`), Line 6 (`0.0004414525 USD/q`, delta vs Line 2 = `+0.000053764 USD/q`), and Line 4 errors+abstentions (`10 + 0.3 = 10.3 USD`, total `N/A`) against `td3/configuration-comparison-en.csv`.
-- **Minor finding noted**: Line 7 (`3-of-5 quorum`, optional) appears in Section 1 (`17/0/3`) of `td3/decision.md` but is omitted from the Section 3 total-cost table (errors+abstentions = `0.3 USD`, total `N/A`). Does not change the recommendation.
-- **Louis Le Forestier sign-off**: pending.
+- **Reviewed & signed off by**: Maxime Laurent and Louis Le Forestier (Pair A), 2026-12-11
+- **Maxime Laurent**: Verified Line 1 (`20.000204733 USD/q`), Line 2 (`0.0003876885 USD/q`), Line 6 (`0.0004414525 USD/q`, delta vs Line 2 = `+0.000053764 USD/q`), and Line 4 errors+abstentions (`10 + 0.3 = 10.3 USD`, total `N/A`) against `td3/configuration-comparison-en.csv`.
+- **Minor finding noted (Maxime Laurent)**: Line 7 (`3-of-5 quorum`, optional) appears in Section 1 (`17/0/3`) of `td3/decision.md` but is omitted from the Section 3 total-cost table (errors+abstentions = `0.3 USD`, total `N/A`). Does not change the recommendation.
+- **Louis Le Forestier**: Re-ran `python td3/build_table.py --check` (baseline and `--withdrawn openai/gpt-oss-120b`), `python td3/analysis.py`, and `python td2/qa/verify-td2.py` (16/16 checks passed); spot-checked 3 evidence links in `td3/slide3-sources.md` (`td1/traces-td1.csv#L52`, `td3/day-prices.csv#L2-L4`, `td3/outcomes-by-question.csv#L2-L21`). All figures match.
