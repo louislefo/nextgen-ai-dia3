@@ -15,3 +15,11 @@ all 20 calls gives 12,814 input and 4,965 output tokens, for 0.00775377 USD
 in total and 0.0003876885 USD per question. Real spend remains N/A because
 the Groq traces have an empty `cost_native` field and spend evidence is
 unavailable. The figures stand as written.
+
+## Pair C Sign-Off (Alexandre Jullien Gaildraud, Valentin Gourmelon)
+
+- **Reviewed & signed off by**: Alexandre Jullien Gaildraud and Valentin Gourmelon (Pair C), 2026-12-11
+- **Independent recomputation**: C11 / gpt-oss-120b from `td1/traces-td1.csv#L52` (632 in, 419 out) at 0.33 / 0.71 USD per M (`day-prices.csv#L2`) = 0.00050605 USD; sum of the 20 calls = 12,814 in / 4,965 out = 0.00775377 USD, i.e. 0.0003876885 USD per question.
+- **Finding**: "line 2 of the call ledger" meant configuration line 2, not the file line; C11 / 120b is at `cost-calculation-en.csv#L32`.
+- **Fixed**: link changed to `#L32` (commit `<hash>`).
+- **Real spend**: stays N/A; no dated proof of the Groq plan (`actual-spend-evidence.csv`).
