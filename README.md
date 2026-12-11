@@ -29,7 +29,7 @@ The module is structured around three sequential laboratory sessions combining e
 |---|---|---|---|---|
 | **TD 1** | **2026-10-21** | **Compare**: Multi-model evaluation across 5 free heterogeneous LLMs against a deterministic relational SQL benchmark. | [td1/README.md](td1/README.md)<br>[reports/td1.md](reports/td1.md) | **Completed** |
 | **TD 2** | **2026-11-18** | **Vote & Route**: $k$-of-$n$ majority voting quorum, false consensus SQL diagnostics, dynamic model routing rules. | [td2/README.md](td2/README.md)<br>[td2/PLAN.md](td2/PLAN.md)<br>[reports/td2.md](reports/td2.md) | **Active** |
-| **TD 3** | **2026-12-11** | **Quantify & Decide**: Configuration costing (token pricing vs real spend), named business use case decision, 3-slide pitch. | [td3/README.md](td3/README.md)<br>[reports/td3.md](reports/td3.md) | **Upcoming** |
+| **TD 3** | **2026-12-11** | **Quantify & Decide**: Configuration costing, customer use case, three-slide pitch and withdrawal scenario. | [td3/README.md](td3/README.md)<br>[reports/td3.md](reports/td3.md) | **Pack `2026-12-10-students-6`** |
 
 ---
 
@@ -74,7 +74,20 @@ nextgen-ai-dia3/
 │   ├── reference-td1.csv               # Ground-truth reference values in cents
 │   └── traces-td1.csv                  # TD 1 master inference trace log
 ├── td3/                                # TD 3: Costing and business decision workspace
-│   └── README.md                       # TD 3 preparation guide, costing model & pitch framework
+│   ├── README.md                       # Where each file is, rebuild commands, one call computed by hand
+│   ├── PLAN.md                         # Session plan, pair allocation and review assignments
+│   ├── day-prices.csv                  # Data of the day: dated prices of the paid routes
+│   ├── traces-day-model.csv / .jsonl   # Data of the day: 20 replayed trace lines of the day model
+│   ├── build_table.py                  # Computes the configuration tables (baseline and --withdrawn)
+│   ├── configuration-comparison-en.csv # Configuration table: one line per configuration
+│   ├── cost-calculation-en.csv         # One line per call: tokens, dated price, cost, trace cell
+│   ├── outcomes-by-question.csv        # Right / wrong / no answer per configuration and question
+│   ├── decision.md                     # Use case, total cost per question, recommendation
+│   ├── analysis.md, analysis.py        # Tipping point, 95 % interval, limits
+│   ├── slides/slides.md                # The three slides
+│   ├── review-A.md, review-B.md, review-C.md  # Cross-reviews
+│   ├── modified-case.md, modified-case-*.csv  # Withdrawal scenario of the day
+│   └── slide3-sources.md               # Each figure of slide 3 linked to its evidence
 ├── reviews/                            # Peer cross-check logs & quality audits
 │   ├── README.md                       # Cross-check directory index and methodology
 │   ├── crosscheck-01.md ... 03.md      # TD 1 SQL reference cross-checks (6 reviews)

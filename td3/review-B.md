@@ -1,0 +1,19 @@
+# Cross-review of B's decision
+
+Decision draft by Baptiste Noailhac (`27f46cc`). Romain Thepaut prepared
+the reproduction on the integration branch. The [plan](PLAN.md#4-cross-review-1445-to-1515)
+assigns Louis Le Forestier and Maxime Laurent to this review. Their
+sign-off is pending.
+
+The 20b [TD1 traces](../td1/traces-td1.csv) have 12,814 input and 5,323
+output tokens. The [20b price row](day-prices.csv#L3) gives 0.17 and 0.36
+USD per million. The batch cost is 0.00409466 USD, or 0.000204733 USD per
+question. The [outcomes](outcomes-by-question.csv#L2-L21) show errors on
+C02 and C11 and zero abstentions. With the [use-case costs](decision.md#2-the-use-case-and-its-two-costs),
+the total is `0.000204733 + 2/20 × 200 + 0/20 × 2 = 20.000204733 USD`
+per question, matching the decision.
+
+As a quorum spot check, the last TD2 panel values for C09 are 487980, 0
+and 0. The output is 0 at k = 2 and the reference is 487980. The day
+panel agrees three times on 487980. Both results match the
+[per-question export](outcomes-by-question.csv). The figures stand as written.

@@ -1,0 +1,141 @@
+line,configuration,case_id,value,reference,outcome,detail
+1,openai/gpt-oss-20b alone,C01,792800,792800,correct,groq:openai/gpt-oss-20b
+1,openai/gpt-oss-20b alone,C02,0,590320,incorrect,groq:openai/gpt-oss-20b
+1,openai/gpt-oss-20b alone,C03,936350,936350,correct,groq:openai/gpt-oss-20b
+1,openai/gpt-oss-20b alone,C04,2826250,2826250,correct,groq:openai/gpt-oss-20b
+1,openai/gpt-oss-20b alone,C05,38480,38480,correct,groq:openai/gpt-oss-20b
+1,openai/gpt-oss-20b alone,C06,0,0,correct,groq:openai/gpt-oss-20b
+1,openai/gpt-oss-20b alone,C07,13970,13970,correct,groq:openai/gpt-oss-20b
+1,openai/gpt-oss-20b alone,C08,605580,605580,correct,groq:openai/gpt-oss-20b
+1,openai/gpt-oss-20b alone,C09,487980,487980,correct,groq:openai/gpt-oss-20b
+1,openai/gpt-oss-20b alone,C10,558980,558980,correct,groq:openai/gpt-oss-20b
+1,openai/gpt-oss-20b alone,C11,322160,446690,incorrect,groq:openai/gpt-oss-20b
+1,openai/gpt-oss-20b alone,C12,1666490,1666490,correct,groq:openai/gpt-oss-20b
+1,openai/gpt-oss-20b alone,C13,107740,107740,correct,groq:openai/gpt-oss-20b
+1,openai/gpt-oss-20b alone,C14,0,0,correct,groq:openai/gpt-oss-20b
+1,openai/gpt-oss-20b alone,C15,168680,168680,correct,groq:openai/gpt-oss-20b
+1,openai/gpt-oss-20b alone,C16,376740,376740,correct,groq:openai/gpt-oss-20b
+1,openai/gpt-oss-20b alone,C17,258180,258180,correct,groq:openai/gpt-oss-20b
+1,openai/gpt-oss-20b alone,C18,62480,62480,correct,groq:openai/gpt-oss-20b
+1,openai/gpt-oss-20b alone,C19,1990,1990,correct,groq:openai/gpt-oss-20b
+1,openai/gpt-oss-20b alone,C20,1106090,1106090,correct,groq:openai/gpt-oss-20b
+2,openai/gpt-oss-120b alone,C01,792800,792800,correct,groq:openai/gpt-oss-120b
+2,openai/gpt-oss-120b alone,C02,590320,590320,correct,groq:openai/gpt-oss-120b
+2,openai/gpt-oss-120b alone,C03,936350,936350,correct,groq:openai/gpt-oss-120b
+2,openai/gpt-oss-120b alone,C04,2826250,2826250,correct,groq:openai/gpt-oss-120b
+2,openai/gpt-oss-120b alone,C05,38480,38480,correct,groq:openai/gpt-oss-120b
+2,openai/gpt-oss-120b alone,C06,0,0,correct,groq:openai/gpt-oss-120b
+2,openai/gpt-oss-120b alone,C07,13970,13970,correct,groq:openai/gpt-oss-120b
+2,openai/gpt-oss-120b alone,C08,605580,605580,correct,groq:openai/gpt-oss-120b
+2,openai/gpt-oss-120b alone,C09,487980,487980,correct,groq:openai/gpt-oss-120b
+2,openai/gpt-oss-120b alone,C10,558980,558980,correct,groq:openai/gpt-oss-120b
+2,openai/gpt-oss-120b alone,C11,446690,446690,correct,groq:openai/gpt-oss-120b
+2,openai/gpt-oss-120b alone,C12,1666490,1666490,correct,groq:openai/gpt-oss-120b
+2,openai/gpt-oss-120b alone,C13,107740,107740,correct,groq:openai/gpt-oss-120b
+2,openai/gpt-oss-120b alone,C14,0,0,correct,groq:openai/gpt-oss-120b
+2,openai/gpt-oss-120b alone,C15,168680,168680,correct,groq:openai/gpt-oss-120b
+2,openai/gpt-oss-120b alone,C16,376740,376740,correct,groq:openai/gpt-oss-120b
+2,openai/gpt-oss-120b alone,C17,258180,258180,correct,groq:openai/gpt-oss-120b
+2,openai/gpt-oss-120b alone,C18,62480,62480,correct,groq:openai/gpt-oss-120b
+2,openai/gpt-oss-120b alone,C19,1990,1990,correct,groq:openai/gpt-oss-120b
+2,openai/gpt-oss-120b alone,C20,1106090,1106090,correct,groq:openai/gpt-oss-120b
+3,day model alone (inclusionai/ling-3.0-flash-sante:free),C01,792800,792800,correct,openrouter:inclusionai/ling-3.0-flash-sante:free
+3,day model alone (inclusionai/ling-3.0-flash-sante:free),C02,590320,590320,correct,openrouter:inclusionai/ling-3.0-flash-sante:free
+3,day model alone (inclusionai/ling-3.0-flash-sante:free),C03,936350,936350,correct,openrouter:inclusionai/ling-3.0-flash-sante:free
+3,day model alone (inclusionai/ling-3.0-flash-sante:free),C04,2826250,2826250,correct,openrouter:inclusionai/ling-3.0-flash-sante:free
+3,day model alone (inclusionai/ling-3.0-flash-sante:free),C05,38480,38480,correct,openrouter:inclusionai/ling-3.0-flash-sante:free
+3,day model alone (inclusionai/ling-3.0-flash-sante:free),C06,0,0,correct,openrouter:inclusionai/ling-3.0-flash-sante:free
+3,day model alone (inclusionai/ling-3.0-flash-sante:free),C07,13970,13970,correct,openrouter:inclusionai/ling-3.0-flash-sante:free
+3,day model alone (inclusionai/ling-3.0-flash-sante:free),C08,605580,605580,correct,openrouter:inclusionai/ling-3.0-flash-sante:free
+3,day model alone (inclusionai/ling-3.0-flash-sante:free),C09,487980,487980,correct,openrouter:inclusionai/ling-3.0-flash-sante:free
+3,day model alone (inclusionai/ling-3.0-flash-sante:free),C10,558980,558980,correct,openrouter:inclusionai/ling-3.0-flash-sante:free
+3,day model alone (inclusionai/ling-3.0-flash-sante:free),C11,446690,446690,correct,openrouter:inclusionai/ling-3.0-flash-sante:free
+3,day model alone (inclusionai/ling-3.0-flash-sante:free),C12,1666490,1666490,correct,openrouter:inclusionai/ling-3.0-flash-sante:free
+3,day model alone (inclusionai/ling-3.0-flash-sante:free),C13,107740,107740,correct,openrouter:inclusionai/ling-3.0-flash-sante:free
+3,day model alone (inclusionai/ling-3.0-flash-sante:free),C14,0,0,correct,openrouter:inclusionai/ling-3.0-flash-sante:free
+3,day model alone (inclusionai/ling-3.0-flash-sante:free),C15,168680,168680,correct,openrouter:inclusionai/ling-3.0-flash-sante:free
+3,day model alone (inclusionai/ling-3.0-flash-sante:free),C16,376740,376740,correct,openrouter:inclusionai/ling-3.0-flash-sante:free
+3,day model alone (inclusionai/ling-3.0-flash-sante:free),C17,258180,258180,correct,openrouter:inclusionai/ling-3.0-flash-sante:free
+3,day model alone (inclusionai/ling-3.0-flash-sante:free),C18,25290,62480,incorrect,openrouter:inclusionai/ling-3.0-flash-sante:free
+3,day model alone (inclusionai/ling-3.0-flash-sante:free),C19,0,1990,incorrect,openrouter:inclusionai/ling-3.0-flash-sante:free
+3,day model alone (inclusionai/ling-3.0-flash-sante:free),C20,1106090,1106090,correct,openrouter:inclusionai/ling-3.0-flash-sante:free
+4,2-of-3 quorum of TD 2,C01,792800,792800,correct,"3 vote(s) for the leading value, k=2"
+4,2-of-3 quorum of TD 2,C02,590320,590320,correct,"2 vote(s) for the leading value, k=2"
+4,2-of-3 quorum of TD 2,C03,936350,936350,correct,"3 vote(s) for the leading value, k=2"
+4,2-of-3 quorum of TD 2,C04,2826250,2826250,correct,"3 vote(s) for the leading value, k=2"
+4,2-of-3 quorum of TD 2,C05,38480,38480,correct,"3 vote(s) for the leading value, k=2"
+4,2-of-3 quorum of TD 2,C06,0,0,correct,"3 vote(s) for the leading value, k=2"
+4,2-of-3 quorum of TD 2,C07,13970,13970,correct,"3 vote(s) for the leading value, k=2"
+4,2-of-3 quorum of TD 2,C08,605580,605580,correct,"2 vote(s) for the leading value, k=2"
+4,2-of-3 quorum of TD 2,C09,0,487980,incorrect,"2 vote(s) for the leading value, k=2"
+4,2-of-3 quorum of TD 2,C10,,558980,no answer,"1 vote(s) for the leading value, k=2"
+4,2-of-3 quorum of TD 2,C11,446690,446690,correct,"2 vote(s) for the leading value, k=2"
+4,2-of-3 quorum of TD 2,C12,1666490,1666490,correct,"3 vote(s) for the leading value, k=2"
+4,2-of-3 quorum of TD 2,C13,107740,107740,correct,"3 vote(s) for the leading value, k=2"
+4,2-of-3 quorum of TD 2,C14,0,0,correct,"3 vote(s) for the leading value, k=2"
+4,2-of-3 quorum of TD 2,C15,168680,168680,correct,"2 vote(s) for the leading value, k=2"
+4,2-of-3 quorum of TD 2,C16,376740,376740,correct,"2 vote(s) for the leading value, k=2"
+4,2-of-3 quorum of TD 2,C17,,258180,no answer,"1 vote(s) for the leading value, k=2"
+4,2-of-3 quorum of TD 2,C18,62480,62480,correct,"3 vote(s) for the leading value, k=2"
+4,2-of-3 quorum of TD 2,C19,,1990,no answer,"1 vote(s) for the leading value, k=2"
+4,2-of-3 quorum of TD 2,C20,1106090,1106090,correct,"2 vote(s) for the leading value, k=2"
+5,2-of-3 quorum of the day,C01,792800,792800,correct,"3 vote(s) for the leading value, k=2"
+5,2-of-3 quorum of the day,C02,590320,590320,correct,"2 vote(s) for the leading value, k=2"
+5,2-of-3 quorum of the day,C03,936350,936350,correct,"3 vote(s) for the leading value, k=2"
+5,2-of-3 quorum of the day,C04,2826250,2826250,correct,"3 vote(s) for the leading value, k=2"
+5,2-of-3 quorum of the day,C05,38480,38480,correct,"3 vote(s) for the leading value, k=2"
+5,2-of-3 quorum of the day,C06,0,0,correct,"3 vote(s) for the leading value, k=2"
+5,2-of-3 quorum of the day,C07,13970,13970,correct,"3 vote(s) for the leading value, k=2"
+5,2-of-3 quorum of the day,C08,605580,605580,correct,"3 vote(s) for the leading value, k=2"
+5,2-of-3 quorum of the day,C09,487980,487980,correct,"3 vote(s) for the leading value, k=2"
+5,2-of-3 quorum of the day,C10,558980,558980,correct,"3 vote(s) for the leading value, k=2"
+5,2-of-3 quorum of the day,C11,446690,446690,correct,"2 vote(s) for the leading value, k=2"
+5,2-of-3 quorum of the day,C12,1666490,1666490,correct,"3 vote(s) for the leading value, k=2"
+5,2-of-3 quorum of the day,C13,107740,107740,correct,"3 vote(s) for the leading value, k=2"
+5,2-of-3 quorum of the day,C14,0,0,correct,"3 vote(s) for the leading value, k=2"
+5,2-of-3 quorum of the day,C15,168680,168680,correct,"3 vote(s) for the leading value, k=2"
+5,2-of-3 quorum of the day,C16,376740,376740,correct,"3 vote(s) for the leading value, k=2"
+5,2-of-3 quorum of the day,C17,258180,258180,correct,"3 vote(s) for the leading value, k=2"
+5,2-of-3 quorum of the day,C18,62480,62480,correct,"2 vote(s) for the leading value, k=2"
+5,2-of-3 quorum of the day,C19,1990,1990,correct,"2 vote(s) for the leading value, k=2"
+5,2-of-3 quorum of the day,C20,1106090,1106090,correct,"3 vote(s) for the leading value, k=2"
+6,routing rule of TD 2,C01,792800,792800,correct,F1: gpt-oss-20b#groq
+6,routing rule of TD 2,C02,590320,590320,correct,F2: gpt-oss-120b#groq
+6,routing rule of TD 2,C03,936350,936350,correct,F3: qwen3.8-27b#groq
+6,routing rule of TD 2,C04,2826250,2826250,correct,F1: gpt-oss-20b#groq
+6,routing rule of TD 2,C05,38480,38480,correct,F1: gpt-oss-20b#groq
+6,routing rule of TD 2,C06,0,0,correct,F1: gpt-oss-20b#groq
+6,routing rule of TD 2,C07,13970,13970,correct,F1: gpt-oss-20b#groq
+6,routing rule of TD 2,C08,605580,605580,correct,F2: gpt-oss-120b#groq
+6,routing rule of TD 2,C09,487980,487980,correct,F2: gpt-oss-120b#groq
+6,routing rule of TD 2,C10,558980,558980,correct,F2b: gpt-oss-20b#groq
+6,routing rule of TD 2,C11,446690,446690,correct,F2: gpt-oss-120b#groq
+6,routing rule of TD 2,C12,1666490,1666490,correct,F3: qwen3.8-27b#groq
+6,routing rule of TD 2,C13,107740,107740,correct,F3: qwen3.8-27b#groq
+6,routing rule of TD 2,C14,0,0,correct,F3: qwen3.8-27b#groq
+6,routing rule of TD 2,C15,168680,168680,correct,F1+F2: gpt-oss-120b#groq
+6,routing rule of TD 2,C16,376740,376740,correct,F2+F3: gpt-oss-120b#groq
+6,routing rule of TD 2,C17,258180,258180,correct,F1+F2+F3: gpt-oss-120b#groq
+6,routing rule of TD 2,C18,62480,62480,correct,F1+F2b: gpt-oss-20b#groq
+6,routing rule of TD 2,C19,1990,1990,correct,F1+F2+F3: gpt-oss-120b#groq
+6,routing rule of TD 2,C20,1106090,1106090,correct,F1: gpt-oss-20b#groq
+7,3-of-5 quorum of the five TD 1 models (optional line),C01,792800,792800,correct,"5 vote(s) for the leading value, k=3"
+7,3-of-5 quorum of the five TD 1 models (optional line),C02,590320,590320,correct,"3 vote(s) for the leading value, k=3"
+7,3-of-5 quorum of the five TD 1 models (optional line),C03,936350,936350,correct,"5 vote(s) for the leading value, k=3"
+7,3-of-5 quorum of the five TD 1 models (optional line),C04,2826250,2826250,correct,"5 vote(s) for the leading value, k=3"
+7,3-of-5 quorum of the five TD 1 models (optional line),C05,38480,38480,correct,"5 vote(s) for the leading value, k=3"
+7,3-of-5 quorum of the five TD 1 models (optional line),C06,0,0,correct,"5 vote(s) for the leading value, k=3"
+7,3-of-5 quorum of the five TD 1 models (optional line),C07,13970,13970,correct,"5 vote(s) for the leading value, k=3"
+7,3-of-5 quorum of the five TD 1 models (optional line),C08,605580,605580,correct,"4 vote(s) for the leading value, k=3"
+7,3-of-5 quorum of the five TD 1 models (optional line),C09,,487980,no answer,"2 vote(s) for the leading value, k=3"
+7,3-of-5 quorum of the five TD 1 models (optional line),C10,,558980,no answer,"2 vote(s) for the leading value, k=3"
+7,3-of-5 quorum of the five TD 1 models (optional line),C11,446690,446690,correct,"3 vote(s) for the leading value, k=3"
+7,3-of-5 quorum of the five TD 1 models (optional line),C12,1666490,1666490,correct,"5 vote(s) for the leading value, k=3"
+7,3-of-5 quorum of the five TD 1 models (optional line),C13,107740,107740,correct,"5 vote(s) for the leading value, k=3"
+7,3-of-5 quorum of the five TD 1 models (optional line),C14,0,0,correct,"5 vote(s) for the leading value, k=3"
+7,3-of-5 quorum of the five TD 1 models (optional line),C15,168680,168680,correct,"3 vote(s) for the leading value, k=3"
+7,3-of-5 quorum of the five TD 1 models (optional line),C16,376740,376740,correct,"3 vote(s) for the leading value, k=3"
+7,3-of-5 quorum of the five TD 1 models (optional line),C17,,258180,no answer,"2 vote(s) for the leading value, k=3"
+7,3-of-5 quorum of the five TD 1 models (optional line),C18,62480,62480,correct,"5 vote(s) for the leading value, k=3"
+7,3-of-5 quorum of the five TD 1 models (optional line),C19,1990,1990,correct,"3 vote(s) for the leading value, k=3"
+7,3-of-5 quorum of the five TD 1 models (optional line),C20,1106090,1106090,correct,"4 vote(s) for the leading value, k=3"
