@@ -1,0 +1,7 @@
+provider,model_id,paid_route,input_usd_per_million,output_usd_per_million,price_date,price_source,status,kit_input_usd_per_million,kit_output_usd_per_million,kit_price_date
+groq,openai/gpt-oss-120b,Groq Developer,0.33,0.71,2026-12-02,https://console.groq.com/docs/models,updated,0.15,0.60,2026-10-05
+groq,openai/gpt-oss-20b,Groq Developer,0.17,0.36,2026-12-02,https://console.groq.com/docs/models,updated,0.075,0.30,2026-10-05
+groq,qwen/qwen3.8-27b,Groq Developer,0.80,4.00,2026-12-02,https://console.groq.com/docs/models,unchanged,0.80,4.00,2026-10-05
+openrouter,cohere/north-mini-code:free,none documented for the exact same model,N/A,N/A,2026-10-14,"kit, methode-cout-en.md, step 2",not_documented,N/A,N/A,2026-10-14
+openrouter,dots-studio/dots-3-note-preview:free,none documented for the exact same model,N/A,N/A,2026-10-14,"kit, methode-cout-en.md, step 2",not_documented,N/A,N/A,2026-10-14
+openrouter,inclusionai/ling-3.0-flash-sante:free,none: no endpoint serves this model,N/A,N/A,2026-12-02,https://openrouter.ai/api/v1/models/inclusionai/ling-3.0-flash-sante/endpoints,not_documented,,,
