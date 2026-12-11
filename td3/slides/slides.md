@@ -67,4 +67,10 @@ The two cost columns are never added. Real spend is N/A: `cost_native` is empty 
 
 Prices of 2026-12-02 (Groq Developer): `gpt-oss-120b` 0.33 / 0.71, `gpt-oss-20b` 0.17 / 0.36 USD per million tokens.
 
-Sources: `td3/decision.md`, `td3/configuration-comparison-en.csv`.
+**Tipping point.** `gpt-oss-20b` alone and `gpt-oss-120b` alone have the same total cost when an error costs **0.001829555 USD** (2/20 x E = 0.0001829555). Under it, `gpt-oss-20b`; above it, `gpt-oss-120b`. Our use case, at 200 USD per error, is far above. Against the routing rule the wrong answers are equal (0 of 20), so the number that moves is the output price of qwen: the rule becomes cheaper under **1.2215 USD** per million output tokens; the price of the day is 4.00.
+
+**Uncertainty.** 0 wrong answers of 20: the 95 % interval goes from **0 % to 16.1 %**. At 16.1 %, `gpt-oss-120b` with no check costs **32.23 USD** per question; with the check, a stopped error becomes an abstention: **0.32 USD** per question. The recommendation holds with its check, and only with it.
+
+**What this work does not cover.** The 20 questions are not independent and not drawn from real traffic. The reference values exist only on this test bench. The lines of the day model are replayed. Twenty questions give no general error rate, no permanent ranking of the models and no error bound guaranteed by a quorum.
+
+Sources: `td3/decision.md`, `td3/analysis.md` (`python td3/analysis.py`), `td3/configuration-comparison-en.csv`.

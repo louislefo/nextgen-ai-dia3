@@ -27,6 +27,9 @@ The command rewrites the three CSV files below and prints the table. `python td3
 | `td3/cost-calculation-en.csv` | one line per call of each configuration: tokens, dated price, cost, trace cell | 1 |
 | `td3/outcomes-by-question.csv` | one line per configuration and question: value kept, reference, right / wrong / no answer | 1, 2 |
 | `td3/actual-spend-evidence.csv` | what proves the real spend when `cost_native` is empty | 1 |
+| `td3/decision.md` | outcomes, use case, total cost per question, recommendation and its check | 2 |
+| `td3/slides/slides.md` | the three slides | 2 |
+| `td3/analysis.md`, `td3/analysis.py` | tipping point, 95 % interval, limits; `python td3/analysis.py` prints every figure | 3 |
 
 Inputs read outside `td3/`: `td1/traces-td1.csv` (104 real calls of 2026-10-21), `td1/reference-td1.csv`, the vote `vote_k_sur_n` of `td2/skeleton-multi-llm-en.py` and the routing rule `choose` of `td2/atelier-routage.py`. The vote and the rule are imported, not copied: line 6 is the rule of the repository.
 
