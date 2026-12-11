@@ -73,29 +73,17 @@ The session is organized into three parallel operational tracks, followed by an 
 
 ---
 
-## 3. Directory File Manifest
+## 3. Project structure
 
-```text
-td2/
-├── data/
-│   ├── boutique.sqlite                 # Local copy of the verified SQLite database
-│   ├── customers.csv                   # Raw customer table dump
-│   ├── orders.csv                      # Raw order records table dump
-│   ├── product.csv                     # Raw product catalog table dump
-│   └── manifest.json                   # SHA-256 integrity checksums
-├── PLAN.md                             # Detailed operational plan, task checklist, and schedule
-├── skeleton-multi-llm-en.py            # Entry point for the shared orchestrator
-├── atelier-vote.py                     # Quorum voting test and benchmark harness
-├── atelier-routage.py                  # Routing simulator entry point
-├── routing.py                          # Routing policy and scenarios shared with TD3
-├── check_access.py                     # Gateway connectivity validator
-├── modeles-autorises.json              # Authorized model configurations
-├── questions-td1.json                  # 20 reference question specifications
-├── reference-td1.csv                   # Ground-truth reference values in cents
-├── sandbox_sqlite.py                   # Read-only SQLite execution sandbox
-├── schema.sql                          # Database relational schema
-└── traces-td1.csv                      # TD 1 master inference trace log
-```
+Each group folder contains its README, two review records and the evidence for its step. The group folders follow the [Moodle project structure](https://learning.devinci.fr/mod/resource/view.php?id=341496).
+
+| Folder | Deliverable | Reviews |
+|---|---|---|
+| [A-quorum](A-quorum/README.md) | Voting contract and 20-question comparison | [Voting engine](A-quorum/review-1.md), [comparison matrix](A-quorum/review-2.md) |
+| [B-consensus](B-consensus/README.md) | Wrong-consensus diagnosis and SQL evidence | [Peer review](B-consensus/review-1.md), [SQL verification](B-consensus/review-2.md) |
+| [C-routing](C-routing/README.md) | Routing rule and simulator results | [Policy review](C-routing/review-1.md), [simulator verification](C-routing/review-2.md) |
+
+The three groups use the same [database](data/boutique.sqlite), [traces](traces-td1.csv) and [reference values](reference-td1.csv). The [voting workshop](atelier-vote.py), [routing workshop](atelier-routage.py) and [offline checks](qa/verify-td2.py) run from their existing paths.
 
 ---
 
@@ -129,6 +117,6 @@ python3 td2/atelier-routage.py --scenario deferrable
 ## 5. Deliverables
 
 - [Session plan](PLAN.md) and [TD2 report](../reports/td2.md).
-- [Voting tests](pair-a/voting-tests-en.csv) and the [twenty decisions in the report](../reports/td2.md#23-twenty-question-benchmark-matrix-2-of-3-vs-3-of-5-quorum).
-- [Wrong-consensus SQL and diagnostic queries](pair-b/step2-wrong-consensus.sql).
-- [Written routing rule](../reports/td2.md#42-the-rule-one-page) and simulator outputs [before](pair-c/simulator-before.jsonl) and [after](pair-c/simulator-after.jsonl).
+- [Voting tests](A-quorum/voting-tests-en.csv) and the [twenty decisions in the report](../reports/td2.md#23-twenty-question-benchmark-matrix-2-of-3-vs-3-of-5-quorum).
+- [Wrong-consensus SQL and diagnostic queries](B-consensus/step2-wrong-consensus.sql).
+- [Written routing rule](../reports/td2.md#42-the-rule-one-page) and simulator outputs [before](C-routing/simulator-before.jsonl) and [after](C-routing/simulator-after.jsonl).

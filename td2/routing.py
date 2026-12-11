@@ -6,7 +6,7 @@ Adapted by Pair C (DIA 3, Group 2) to the sub-group routing rule (reports/td2.md
 No API call, no key. The only input is the local TD 1 trace file (traces-td1.csv):
 eligibility is recomputed from it at start-up, so every decision cites the TD 1 cells
 that justify it. The supplied version of this file is kept in git history
-(commit before "TD2 Pair C") and its output in pair-c/simulator-before.jsonl.
+(commit before "TD2 Pair C") and its output in C-routing/simulator-before.jsonl.
 
 Costs are USD excluding tax per request, for a fixed token envelope of 641 input and
 1024 output tokens (TD 1 mean prompt of gpt-oss-120b, and the max_completion_tokens cap),

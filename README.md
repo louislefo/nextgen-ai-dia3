@@ -40,7 +40,7 @@ The module is structured around three sequential laboratory sessions combining e
 |---|---|
 | [`nextgen_ai/`](nextgen_ai/) | Shared model runner, access checks, read-only SQL execution, and quorum vote |
 | [`td1/`](td1/) | Benchmark inputs, reference SQL, prompts, and recorded attempts |
-| [`td2/`](td2/) | Voting workshop, [routing policy](td2/routing.py), simulator outputs, and regression checks |
+| [`td2/`](td2/) | [Quorum, wrong consensus and routing](td2/README.md#3-project-structure), each with its evidence and reviews |
 | [`td3/`](td3/) | Cost and outcome tables, withdrawal scenario, decision, analysis, and slides |
 | [`reports/`](reports/) | Session reports linked to the evidence for each TD |
 | [`website/`](website/) | GitHub Pages summary |

@@ -159,7 +159,7 @@ The shift from a 2-of-3 panel to a 3-of-5 quorum alters the operational decision
 ## 3. Step 2: Wrong consensus (Pair B: Baptiste Noailhac, Jean Jaunet; support: Romain Thepaut)
 
 **Source:** real TD 1 traces (`td2/traces-td1.csv`, 104 rows, all `nature = real`), last attempt per (provider, model), giving 100 cells. Nothing here is synthetic, except the DEMO-VOTE illustration, which is marked as such.
-**SQL evidence:** `td2/pair-b/step2-wrong-consensus.sql`, executed on `td2/data/boutique.sqlite`.
+**SQL evidence:** `td2/B-consensus/step2-wrong-consensus.sql`, executed on `td2/data/boutique.sqlite`.
 
 ### 3.1 Search: shared wrong values in the 100 cells
 
@@ -250,7 +250,7 @@ Synthetic run (`python atelier-vote.py`, `nature = simulation`): the four exampl
 ## 4. Step 3: Routing rule (Pair C)
 
 **Source:** real TD 1 traces (`td2/traces-td1.csv`, 104 rows, `nature = real`), last attempt per (provider, model, case), giving 100 cells, the same rule as Pairs A and B. Prices come from `td1/portefeuille-modeles-2026-09-28.csv`. Simulator outputs are labelled `nature = simulation`: quota states are scenario inputs, not measurements.
-**Evidence:** `td2/atelier-routage.py` (adapted), `td2/pair-c/simulator-before.jsonl`, `td2/pair-c/simulator-after.jsonl`. You can rebuild the rate table with `python3 atelier-routage.py --rates`.
+**Evidence:** `td2/atelier-routage.py` (adapted), `td2/C-routing/simulator-before.jsonl`, `td2/C-routing/simulator-after.jsonl`. You can rebuild the rate table with `python3 atelier-routage.py --rates`.
 
 ### 4.1 Exact TD 1 rate per family (correct / cases)
 
@@ -299,7 +299,7 @@ Why the checks are what they are:
 
 ### 4.3 Simulator: before and after adaptation
 
-`python3 atelier-routage.py`. Full JSON lines in `pair-c/simulator-before.jsonl` and `pair-c/simulator-after.jsonl`.
+`python3 atelier-routage.py`. Full JSON lines in `C-routing/simulator-before.jsonl` and `C-routing/simulator-after.jsonl`.
 
 | Scenario | Before (supplied, synthetic resources) | After (our rule; the request becomes a family + a use) |
 |---|---|---|
@@ -380,7 +380,7 @@ In accordance with the collaborative protocol defined for TD 2, the workload was
 
 | Pair / Group | Members (Roster) | Assigned Step & Domain | Technical Contributions & Key Deliverables Completed |
 |---|---|---|---|
-| **Pair A** | **Louis Le Forestier** (Lead)<br>**Maxime Laurent** (Co-Lead) | **Step 1**: Consensus Engineering | - Architected and implemented `Orchestrateur.vote_k_sur_n` in `td2/skeleton-multi-llm-en.py` (and synchronized in `td1/skeleton-multi-llm-en.py`).<br>- Enforced strict majority threshold validation ($\lfloor n/2 \rfloor < k \le n$), proposal deduplication, and error retention in $n$.<br>- Validated engine across all four synthetic test cases (`atelier-vote.py`) and single-case trace runner.<br>- Generated the complete 20-question comparison matrix (2-of-3 vs 3-of-5) in `td2/pair-a/voting-tests-en.csv` and Section 2.<br>- Conducted in-depth transition analysis: documented how 3-of-5 quorum suppresses the false consensus on C09 and recovers true consensus on C19. |
+| **Pair A** | **Louis Le Forestier** (Lead)<br>**Maxime Laurent** (Co-Lead) | **Step 1**: Consensus Engineering | - Architected and implemented `Orchestrateur.vote_k_sur_n` in `td2/skeleton-multi-llm-en.py` (and synchronized in `td1/skeleton-multi-llm-en.py`).<br>- Enforced strict majority threshold validation ($\lfloor n/2 \rfloor < k \le n$), proposal deduplication, and error retention in $n$.<br>- Validated engine across all four synthetic test cases (`atelier-vote.py`) and single-case trace runner.<br>- Generated the complete 20-question comparison matrix (2-of-3 vs 3-of-5) in `td2/A-quorum/voting-tests-en.csv` and Section 2.<br>- Conducted in-depth transition analysis: documented how 3-of-5 quorum suppresses the false consensus on C09 and recovers true consensus on C19. |
 | **Group B** | **Baptiste Noailhac**<br>**Jean Jaunet**<br>**Romain Thepaut** | **Step 2**: SQL Diagnostics & Evidence Auditing | - Exhaustively audited the 100 TD 1 cells for shared incorrect values, identifying C09, C02, and C10.<br>- Dissected root-cause SQL logic flaws on C09 (`birth_year` without 2026 subtraction vs contradictory date window).<br>- Developed and executed the delta diagnostic query on `data/boutique.sqlite`, isolating 6 customer records and reconciling the entire 487,980-cent gap.<br>- Documented the non-zero shared wrong value on C10 (119,410 cts, agreed by qwen and dots, validated by neither quorum) and analyzed the SQLite timestamp comparison quirk on `DEMO-VOTE`.<br>- Hand-verified quorum vote counts and cross-checked against Pair A's automated outputs. |
 | **Pair C** | **Alexandre Jullien Gaildraud**<br>**Valentin Gourmelon** | **Step 3**: Dynamic Routing & Simulation | - Derived the 8x5 empirical accuracy rate matrix across question families directly from `traces-td1.csv`.<br>- Authored the 1-page dynamic routing policy establishing lowest-cost eligible dispatch and risk-tiered checks.<br>- Adapted `atelier-routage.py` with portfolio pricing and empirical TD 1 cell justification strings.<br>- Executed and logged 11 simulation scenarios (`simulator-before.jsonl` vs `simulator-after.jsonl`).<br>- Analytically justified the queue priority order in `choose` (subscription allocation vs free refill deferral) and identified condition inversion criteria. |
 
@@ -389,8 +389,8 @@ In accordance with the collaborative protocol defined for TD 2, the workload was
 | Member | Pair / Role | Primary Ownership | Specific Deliverables & Evidence | Peer Cross-Checked By |
 |---|---|---|---|---|
 | **Louis Le Forestier** | Pair A (Consensus) | Quorum Voting Engine | `skeleton-multi-llm-en.py` (`vote_k_sur_n`), synthetic test suite, 20-question matrix | Maxime Laurent & Group B |
-| **Maxime Laurent** | Pair A (Consensus) | Quorum Benchmarking | Comparative analysis (2-of-3 vs 3-of-5), transitions C09 & C19, `td2/pair-a/` | Louis Le Forestier & Group C |
-| **Baptiste Noailhac** | Pair B (Diagnostics) | False Consensus C09 | Trace audit across 100 cells, hand counts vs engine, `td2/pair-b/step2-crosscheck.md` | Jean Jaunet & Romain Thepaut |
+| **Maxime Laurent** | Pair A (Consensus) | Quorum Benchmarking | Comparative analysis (2-of-3 vs 3-of-5), transitions C09 & C19, `td2/A-quorum/` | Louis Le Forestier & Group C |
+| **Baptiste Noailhac** | Pair B (Diagnostics) | False Consensus C09 | Trace audit across 100 cells, hand counts vs engine, `td2/B-consensus/step2-crosscheck.md` | Jean Jaunet & Romain Thepaut |
 | **Jean Jaunet** | Pair B (Diagnostics) | SQL Delta Analysis | Executable delta SQL queries on `boutique.sqlite`, cent reconciliation (487,980 cts) | Baptiste Noailhac & Pair A |
 | **Alexandre Jullien Gaildraud**| Pair C (Routing) | Routing Policy | 1-page rule, empirical TD 1 accuracy mapping per family, checking tiers | Valentin Gourmelon & Group B |
 | **Valentin Gourmelon** | Pair C (Routing) | Simulator Adaptation | `atelier-routage.py` (`RESOURCES` & `choose`), `simulator-after.jsonl`, queue priority analysis | Alexandre Jullien Gaildraud & Pair A |
@@ -410,7 +410,7 @@ Prior to final submission, the entire deliverable suite was validated offline us
 - [x] **`shared_wrong_values`**: the search over the 100 cells returns exactly C02, C09 and C10, so no shared wrong value was missed.
 - [x] **`pair_c_rates`**: the 8 x 5 rate table of section 4.1 matches the traces cell for cell, families taken from `questions-td1.json`.
 - [x] **`review_claims`**: every reference value asserted in `reviews/` matches `reference-td1.csv` (17 contradictions found and corrected, see `reviews/crosscheck-07.md` F6).
-- [x] **`sql_evidence`**: Statements in `td2/pair-b/step2-wrong-consensus.sql` re-executed; 487,980 cts reconciliation verified.
+- [x] **`sql_evidence`**: Statements in `td2/B-consensus/step2-wrong-consensus.sql` re-executed; 487,980 cts reconciliation verified.
 - [x] **`pair_c_simulator`**: `atelier-routage.py` reproduces all 11 decisions in `simulator-after.jsonl`.
 - [x] **Automated Harness Pass**: `python3 td2/qa/verify-td2.py` reports **16/16 PASS** (exit code 0).
 

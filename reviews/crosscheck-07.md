@@ -4,7 +4,7 @@
 **Session**: TD 2 - Quorum Voting, False Consensus & Routing
 **Auditor**: Romain Thepaut (QA, Audit & Verification)
 **Review Date**: 2026-11-18
-**Target Scope**: `td2/skeleton-multi-llm-en.py`, `td2/atelier-vote.py`, `td2/atelier-routage.py`, `td2/pair-b/`, `td2/pair-c/`, `reports/td2.md`, `reviews/crosscheck-05.md`, `reviews/crosscheck-06.md`
+**Target Scope**: `td2/skeleton-multi-llm-en.py`, `td2/atelier-vote.py`, `td2/atelier-routage.py`, `td2/B-consensus/`, `td2/C-routing/`, `reports/td2.md`, `reviews/crosscheck-05.md`, `reviews/crosscheck-06.md`
 **Repository State**: commit `ce2b612` (Pair C step 3, PR #13/#14). Findings F1 to F3 were first raised at `aab2814`, before step 3 landed; F4 is restated against `ce2b612`.
 
 ---
@@ -33,7 +33,7 @@ Properties of the harness:
 - **Decision before scoring**: the reference is never passed to the vote; correctness is
   compared after the decision, as `atelier-vote.py` requires.
 - **No restated figures**: Pair C's rate table is parsed out of
-  `td2/pair-c/step3-report-section.md` and compared cell by cell to the traces, so the
+  `td2/C-routing/step3-report-section.md` and compared cell by cell to the traces, so the
   harness audits the published document rather than a copy of it.
 
 A check that cannot fail proves nothing, so each one was run against a deliberately
@@ -56,7 +56,7 @@ each perturbation is caught by the expected check and only by it.
 | `quorum_3of5` | **PASS** | 17/20 consensus, 0 wrong, abstentions C09, C10, C17 |
 | `pair_a_vote` | **FAIL** | `Orchestrateur.vote_k_sur_n` raises `NotImplementedError` (finding F1; green on the step 1 branch of PR #16) |
 | `skeleton_sync` | **PASS** | the `td1` and `td2` copies of `vote_k_sur_n` are the same code; only the `td2` copy is exercised by `atelier-vote.py`, so divergence must fail the pass |
-| `sql_evidence` | **PASS** | the 6 statements of `td2/pair-b/step2-wrong-consensus.sql` re-executed: 487980 / 0 / 0 / delta 6 rows = 487980 / 487980 / delta 28 rows = 439570 |
+| `sql_evidence` | **PASS** | the 6 statements of `td2/B-consensus/step2-wrong-consensus.sql` re-executed: 487980 / 0 / 0 / delta 6 rows = 487980 / 487980 / delta 28 rows = 439570 |
 | `sql_verbatim` | **PASS** | the two faulty `WHERE` clauses quoted by Pair B are identical to `traces-td1.csv` after comment and whitespace normalisation |
 | `pair_c_rates` | **PASS** | the 8 x 5 rate table of step 3 section 4.1, parsed from the report, matches the traces cell for cell; families match the `type` field of `questions-td1.json` |
 | `pair_c_simulator` | **PASS** | `python3 atelier-routage.py` reproduces the 11 captured decisions of `simulator-after.jsonl` exactly |
@@ -123,7 +123,7 @@ reconciled by 3 customers. None of this is in the dataset:
 - C11 reference is **446690**, not 248180 (no case in `reference-td1.csv` has 248180).
 - On C11, `gpt-oss-20b` returns 322160 and `north-mini-code` returns 0: two *different*
   wrong values, so no agreement and no false consensus.
-- The delta is 6 customers for 487980 cents, on **C09**, as `td2/pair-b/` documents.
+- The delta is 6 customers for 487980 cents, on **C09**, as `td2/B-consensus/` documents.
 
 The likely origin is the statement's own illustration, `DEMO-SQL-C11`, which `td2/README.md`
 cites as a teaching example with those two models at `0`. It is an illustration, not a
@@ -240,8 +240,8 @@ the boundary argument on C003 airtight.
 
 **CONDITIONAL** - the audited artefacts split in three:
 
-- **APPROVED**: step 2 (`td2/pair-b/`, section 3 of `reports/td2.md`) and step 3
-  (`td2/pair-c/`, `atelier-routage.py`, section 4). Both reproduce end to end, down to
+- **APPROVED**: step 2 (`td2/B-consensus/`, section 3 of `reports/td2.md`) and step 3
+  (`td2/C-routing/`, `atelier-routage.py`, section 4). Both reproduce end to end, down to
   the cent and to the decision.
 - **NOT DELIVERED**: step 1. `Orchestrateur.vote_k_sur_n` is still the kit stub, so the
   20-question matrix has no implementation behind it. This is the one thing an examiner

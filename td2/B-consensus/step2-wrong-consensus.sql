@@ -1,5 +1,5 @@
 -- TD2 Step 2 (Pair B) - Wrong consensus on C09, from the real TD1 traces (td2/traces-td1.csv, nature = real)
--- Run: sqlite3 td2/data/boutique.sqlite < td2/pair-b/step2-wrong-consensus.sql
+-- Run: sqlite3 td2/data/boutique.sqlite < td2/B-consensus/step2-wrong-consensus.sql
 -- C09: revenue excl. VAT (cents) from customers aged exactly 25 on 2026-09-26, all their orders.
 -- Correct birth window: 2000-09-27 <= birth_date <= 2001-09-26.
 

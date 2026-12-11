@@ -16,6 +16,8 @@ report links results to raw traces, reference values and reproducible calculatio
 
 - The TD1 and TD2 kit scripts are entry points for the shared `nextgen_ai` package.
   Keep the TD2 routing rule in `td2/routing.py`. TD3 imports the same rule and vote.
+- Keep the TD2 work in `A-quorum/`, `B-consensus/` and `C-routing/` under `td2/`.
+  Moodle expects `README.md`, `review-1.md` and `review-2.md` in each folder.
 - Keep all attempts in the traces. Pick the last attempt per model and question for scoring.
 - Distinguish recorded calls, replays and simulated refusals in results. Date prices and
   preserve both the API equivalent and actual spend. Use N/A for an unknown price.
